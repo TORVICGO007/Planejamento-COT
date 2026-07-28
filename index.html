@@ -295,6 +295,111 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 .carga-cfg-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:13px}
 .carga-cfg-input{width:52px!important;padding:4px 6px!important;font-size:12.5px!important}
 
+/* ── LINHA DO TEMPO ── */
+.tl-list{max-height:420px;overflow-y:auto}
+.tl-row{display:flex;align-items:center;gap:12px;padding:9px 15px;border-bottom:1px solid var(--b);font-size:13px}
+.tl-row:last-child{border-bottom:none}
+.tl-hora{font-size:11.5px;font-weight:700;color:var(--t3);width:42px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.tl-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:white;flex-shrink:0}
+.tl-texto{color:var(--t);line-height:1.4}
+.tl-texto b{color:var(--t)}
+
+/* ── DEPENDÊNCIAS ── */
+.ativ-nome-wrap{display:flex;align-items:stretch;gap:4px}
+.ativ-nome-wrap .ativ-nome{flex:1;min-width:0}
+.dep-btn{background:none;border:1px solid var(--b);border-radius:5px;padding:0 8px;font-size:13px;cursor:pointer;color:var(--t3);white-space:nowrap}
+.dep-btn:hover{border-color:var(--pu);color:var(--pu);background:var(--pul)}
+.kdep-btn{background:none;border:1px dashed var(--b);border-radius:5px;padding:5px 9px;font-size:11.5px;cursor:pointer;color:var(--t3);width:100%;margin-top:4px}
+.kdep-btn:hover{border-style:solid;border-color:var(--pu);color:var(--pu);background:var(--pul)}
+.dep-mostra{margin-top:5px}
+.dep-mostra-inner{font-size:11px;color:var(--t3);background:var(--s2);padding:4px 8px;border-radius:4px;line-height:1.7;word-break:break-word}
+.dep-item{display:inline-block;padding:1px 6px;margin:1px 3px 1px 0;border-radius:3px;font-size:10.5px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.dep-item.dep-ok{background:var(--grb);color:var(--gr)}
+.dep-item.dep-pend{background:var(--yeb);color:#8a6300}
+.dep-item.dep-quebrada{background:var(--reb);color:var(--re);font-style:italic}
+.dep-bloq-badge{display:inline-block;background:var(--yeb);color:#8a6300;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;margin-bottom:6px}
+tr.dep-bloq{background:linear-gradient(90deg,rgba(245,192,77,0.09) 0,rgba(245,192,77,0.09) 3px,transparent 3px)!important;box-shadow:inset 3px 0 0 var(--ye)}
+tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
+.kcard.dep-bloq{box-shadow:0 0 0 2px var(--ye) inset,0 1px 3px rgba(0,0,0,0.06);background:linear-gradient(180deg,rgba(245,192,77,0.06),white)}
+
+/* Modal */
+.dep-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.dep-modal-backdrop.on{display:flex}
+.dep-modal{background:white;border-radius:10px;width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.dep-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--b);font-size:15px;font-weight:600;color:var(--t)}
+.dep-modal-x{background:none;border:none;font-size:24px;cursor:pointer;color:var(--t3);width:32px;height:32px;border-radius:50%}
+.dep-modal-x:hover{background:var(--s2);color:var(--t)}
+.dep-modal-sub{padding:10px 20px 6px;font-size:12.5px;color:var(--t2);border-bottom:1px solid var(--b)}
+.dep-modal-lista{flex:1;overflow-y:auto;padding:8px 20px}
+.dep-opt{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--b);cursor:pointer;font-size:13px}
+.dep-opt:last-child{border-bottom:none}
+.dep-opt:hover{background:var(--s2)}
+.dep-opt input{margin:0;cursor:pointer}
+.dep-opt-nome{color:var(--t);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dep-opt-pessoa{font-size:11px;color:var(--t3);background:var(--s2);padding:2px 7px;border-radius:10px;white-space:nowrap}
+.dep-opt-status{font-size:11px;color:var(--gr);white-space:nowrap}
+.dep-opt-status.dep-opt-pend{color:#8a6300}
+.dep-vazio{padding:30px;text-align:center;color:var(--t3);font-size:13px;font-style:italic}
+.dep-modal-btns{padding:12px 20px;border-top:1px solid var(--b);display:flex;justify-content:flex-end;gap:8px}
+.dep-btn-primary{background:var(--pu);color:white;border:none;border-radius:5px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.dep-btn-primary:hover{filter:brightness(0.92)}
+.dep-btn-ghost{background:none;border:1px solid var(--b);color:var(--t2);border-radius:5px;padding:8px 14px;font-size:13px;cursor:pointer}
+.dep-btn-ghost:hover{background:var(--s2)}
+
+/* ── PLANO DE AÇÃO ── */
+.pa-linha-btn{color:#8a6300}
+.pa-linha-btn:hover{border-color:var(--ye);color:#4a3800;background:var(--yeb)}
+.pa-card-btn{border-color:var(--yeb)!important;color:#8a6300!important}
+.pa-card-btn:hover{border-color:var(--ye)!important;background:var(--yeb)!important}
+.pa-mostra-inner{font-size:11px;color:#8a6300;background:var(--yeb);padding:4px 8px;border-radius:4px;margin-top:5px;display:inline-block}
+.pa-ver-link{background:none;border:none;color:var(--pu);cursor:pointer;font-size:11px;text-decoration:underline;padding:0 0 0 4px}
+
+.planos-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+.planos-titulo{margin:0;font-size:20px;color:var(--t)}
+.planos-sub{font-size:12px;color:var(--t3);margin-top:2px}
+.planos-filtros{display:flex;gap:6px;margin-bottom:14px}
+.planos-filtro{background:none;border:1px solid var(--b);border-radius:20px;padding:5px 14px;font-size:12.5px;cursor:pointer;color:var(--t2)}
+.planos-filtro.on{background:var(--pu);color:white;border-color:var(--pu)}
+.planos-filtro:not(.on):hover{border-color:var(--pu);color:var(--pu)}
+.pa-btn-primary{background:var(--pu);color:white;border:none;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.pa-btn-primary:hover{filter:brightness(0.92)}
+
+.pa-card{background:white;border:1px solid var(--b);border-radius:8px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.pa-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pa-status{font-size:11px;font-weight:700;color:white;padding:3px 10px;border-radius:20px}
+.pa-data{font-size:11.5px;color:var(--t3);margin-right:auto}
+.pa-card-menu{background:none;border:1px solid var(--b);border-radius:5px;width:28px;height:28px;cursor:pointer;font-size:12px}
+.pa-card-menu:hover{border-color:var(--pu);background:var(--pul)}
+.pa-card-problema{font-size:14px;color:var(--t);font-weight:500;margin-bottom:6px;line-height:1.4}
+.pa-card-origem{font-size:11px;color:var(--t3);font-style:italic;margin-bottom:8px}
+.pa-card-linha{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
+.pa-card-info{background:var(--s2);padding:3px 9px;border-radius:12px}
+.pa-vazio{padding:40px;text-align:center;color:var(--t3);font-size:13px;font-style:italic;background:white;border:1px dashed var(--b);border-radius:8px}
+
+/* Alerta na Visão Geral */
+.pa-alerta{background:linear-gradient(90deg,var(--yeb),white);border:1px solid var(--ye);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.pa-alerta-texto{color:var(--t);font-size:13px;flex:1;min-width:220px}
+.pa-alerta-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pa-alerta-primary{background:var(--pu);color:white;border:none;border-radius:5px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer}
+.pa-alerta-primary:hover{filter:brightness(0.92)}
+.pa-alerta-ghost{background:none;border:1px solid var(--b);color:var(--t2);border-radius:5px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.pa-alerta-ghost:hover{background:var(--s2)}
+
+/* Modal 5W2H */
+.pa-modal{max-width:640px}
+.pa-modal-origem{padding:8px 20px;font-size:12px;color:var(--t2);background:var(--s2);border-bottom:1px solid var(--b);display:none}
+.pa-form{padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px}
+.pa-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px}
+.pa-field-full{flex-basis:100%}
+.pa-field-row{display:flex;gap:12px;width:100%;flex-wrap:wrap}
+.pa-lbl{font-size:11.5px;font-weight:600;color:var(--t2)}
+.pa-form input,.pa-form textarea,.pa-form select{width:100%;padding:8px 10px;border:1px solid var(--b);border-radius:5px;font-size:13px;font-family:inherit;box-sizing:border-box}
+.pa-form textarea{resize:vertical;min-height:60px}
+.pa-form input:focus,.pa-form textarea:focus,.pa-form select:focus{outline:none;border-color:var(--pu)}
+
+#notifdot_planos{width:auto;height:auto;background:var(--re);color:white;border-radius:10px;min-width:18px;padding:1px 6px;top:-2px;font-size:10px;font-weight:700;line-height:1.4;text-align:center}
+#notifdot_planos.on{display:inline-block}
+
 .kcard-title{font-size:13px;color:var(--t);font-weight:500;margin-bottom:8px;padding-right:16px;line-height:1.4;word-break:break-word}
 .kcard-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
 .kresp-wrap{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
@@ -382,6 +487,7 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
   <div class="tab on" data-tab="visao"     onclick="goTab('visao')">🏠 Visão Geral</div>
   <div class="tab"    data-tab="kanban"    onclick="goTab('kanban')">📋 Kanban</div>
   <div class="tab"    data-tab="balancos"  onclick="goTab('balancos')">📊 Balanços</div>
+  <div class="tab"    data-tab="planos"    onclick="goTab('planos')">📋 Planos de Ação<span class="notif-dot" id="notifdot_planos"></span></div>
   <div class="tab"    data-tab="henrique"  onclick="goTab('henrique')">👤 Henrique<span class="notif-dot" id="notifdot_henrique"></span></div>
   <div class="tab"    data-tab="isabela"   onclick="goTab('isabela')">👤 Isabela<span class="notif-dot" id="notifdot_isabela"></span></div>
   <div class="tab"    data-tab="wanderson" onclick="goTab('wanderson')">👤 Wanderson<span class="notif-dot" id="notifdot_wanderson"></span></div>
@@ -400,9 +506,28 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 
 <div class="page on" id="page-visao">
 <div class="wrap">
+  <div id="alertaPlanoWrap"></div>
   <div class="chips" id="summaryChips"></div>
   <div class="sec-lbl">VISÃO DO TIME</div>
   <div class="mgrid" id="membersGrid"></div>
+</div>
+</div>
+
+<div class="page" id="page-planos">
+<div class="wrap">
+  <div class="planos-header">
+    <div>
+      <h2 class="planos-titulo">📋 Planos de Ação</h2>
+      <div class="planos-sub">Registro estruturado (5W2H) de ações que exigem acompanhamento</div>
+    </div>
+    <button class="pa-btn-primary" onclick="paAbrirNovo()">+ Novo Plano de Ação</button>
+  </div>
+  <div class="planos-filtros">
+    <button class="planos-filtro on" data-fs="ativos" onclick="paFiltrar('ativos')">Ativos</button>
+    <button class="planos-filtro" data-fs="todos" onclick="paFiltrar('todos')">Todos</button>
+    <button class="planos-filtro" data-fs="concluido" onclick="paFiltrar('concluido')">Concluídos</button>
+  </div>
+  <div id="planosLista"></div>
 </div>
 </div>
 
@@ -434,6 +559,7 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 <div class="page" id="page-balancos">
 <div class="wrap">
   <div id="cargaConteudo"></div>
+  <div id="timelineConteudo"></div>
   <div class="bperiod">
     <button class="on" id="bp_dia" onclick="bSetPeriodo('dia')">Dia anterior</button>
     <button id="bp_semana" onclick="bSetPeriodo('semana')">Semana</button>
@@ -530,6 +656,9 @@ function seedDemoData(){
   buildAllMemPages();
   buildKanbanBoard();
   apiGetWipLimits().then(l=>{cacheWipLimits=l||{};renderKanban();}).catch(()=>{});
+  apiGetCargaConfig().then(c=>{cacheCargaConfig=c||{};MEMBROS.forEach(m=>atualizarBadgeCapacidade(m));}).catch(()=>{});
+  apiGetPaThresholds().then(t=>{cacheThresholds=t;}).catch(()=>{});
+  apiGetPlanos().then(ps=>{cachePlanos=ps||[];paAtualizarNotifDot();paChecarAlertas();MEMBROS.forEach(m=>{document.querySelectorAll('#tbody_'+m+' tr[data-ativ-id]').forEach(tr=>depAtualizarLinhaAtiv(tr));});}).catch(()=>{});
   loadAll().then(()=>checkAllTransfers()).then(()=>{ if(!DEMO_MODE) startPolling(); });
 })();
 
@@ -623,7 +752,6 @@ async function apiSaveMem(d,m,dados){
   if(DEMO_MODE){demoMem[d+'|'+m]=dados;return;}
   const{error}=await sb.from('membro_dias').upsert({data:d,membro:m,dados},{onConflict:'data,membro'});
   if(error)throw error;
-  apiLog(d,m,'MEM');
 }
 async function apiHist(){
   if(DEMO_MODE){
@@ -654,7 +782,18 @@ async function apiExport(){
   const[{data:cl},{data:mb}]=await Promise.all([sb.from('checklist_dias').select('*').order('data',{ascending:false}),sb.from('membro_dias').select('*').order('data',{ascending:false})]);
   return{checklist:cl,membros:mb};
 }
-async function apiLog(d,m,a){if(DEMO_MODE)return;try{await sb.from('log_alteracoes').insert({data:d,membro:m,acao:a})}catch(e){}}
+const demoLog=[];
+async function apiLog(d,m,a){
+  if(DEMO_MODE){demoLog.push({data:d,membro:m,acao:a,criado_em:new Date().toISOString()});return;}
+  try{await sb.from('log_alteracoes').insert({data:d,membro:m,acao:a})}catch(e){}
+}
+async function apiGetTimelineHoje(){
+  const d=todayStr();
+  if(DEMO_MODE)return demoLog.filter(l=>l.data===d).slice().sort((a,b)=>b.criado_em.localeCompare(a.criado_em));
+  const{data,error}=await sb.from('log_alteracoes').select('membro,acao,criado_em').eq('data',d).order('criado_em',{ascending:false});
+  if(error)throw error;
+  return data||[];
+}
 
 // ── API KANBAN ──
 async function apiGetKanbanRow(d){
@@ -690,7 +829,9 @@ async function apiSaveWipLimits(limits){
 function goTab(t){
   document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('on',el.dataset.tab===t));
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.id==='page-'+t));
-  if(t==='balancos'){bCarregar();cCarregar();}
+  if(t==='balancos'){bCarregar();cCarregar();cTimelineCarregar();}
+  if(t==='planos')paCarregar();
+  if(t==='visao')paChecarAlertas();
   if(MEMBROS.includes(t))marcarVisto(t);
 }
 
@@ -872,9 +1013,22 @@ function addAtivBtn(m){
 function addAtiv(m,d){
   d=d||{};
   const pv=d.prioridade||'Média',sv=d.status||'Pendente';
+  const ativId=d.id||('a_'+Date.now()+'_'+Math.random().toString(36).slice(2,7));
+  const deps=Array.isArray(d.dependeDe)?d.dependeDe:[];
   const tr=document.createElement('tr');
+  tr.dataset.ativId=ativId;
+  tr.dataset.dependeDe=deps.join(',');
+  tr.dataset.membro=m;
   tr.innerHTML=`
-    <td><input type="text" class="ativ-nome" placeholder="Descreva a atividade..." value="${esc(d.atividade||'')}" oninput="saveMem('${m}')"></td>
+    <td>
+      <div class="ativ-nome-wrap">
+        <input type="text" class="ativ-nome" placeholder="Descreva a atividade..." value="${esc(d.atividade||'')}" oninput="saveMem('${m}')">
+        <button class="dep-btn" onclick="depAbrir(this)" title="Vincular a outra atividade (só faz depois que...)">🔗</button>
+        <button class="dep-btn pa-linha-btn" onclick="paAbrirDeAtividade(this,'${m}')" title="Abrir plano de ação para esta atividade">📋</button>
+      </div>
+      <div class="dep-mostra"></div>
+      <div class="pa-mostra"></div>
+    </td>
     <td><div class="pcell"><span class="dot ${pc(pv)}"></span><select class="ps" onchange="paintDot(this);saveMem('${m}')"><option${pv==='Alta'?' selected':''}>Alta</option><option${pv==='Média'?' selected':''}>Média</option><option${pv==='Baixa'?' selected':''}>Baixa</option></select></div></td>
     <td><select class="ss" onchange="paintSt(this);saveMem('${m}')"><option${sv==='Pendente'?' selected':''}>Pendente</option><option${sv==='Em andamento'?' selected':''}>Em andamento</option><option${sv==='Concluído'?' selected':''}>Concluído</option></select></td>
     <td>
@@ -885,6 +1039,7 @@ function addAtiv(m,d){
   `;
   document.getElementById('tbody_'+m).appendChild(tr);
   paintSt(tr.querySelector('.ss'));paintDot(tr.querySelector('.ps'));
+  depAtualizarLinhaAtiv(tr);
 }
 
 function pc(v){return v==='Alta'?'dr':v==='Baixa'?'dg':'dy'}
@@ -1206,14 +1361,16 @@ function renderKanban(){
       const cxv=card.complexidade||'Média';
       const atrasado=estaAtrasado(card.prazo,card.hora,card.coluna);
       return `
-      <div class="kcard ${card.destaque?'destaque':''} ${atrasado?'atrasado':''}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${card.id}')"
+      <div class="kcard ${card.destaque?'destaque':''} ${atrasado?'atrasado':''} ${depEstaBloqueado('k:'+card.id)?'dep-bloq':''}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${card.id}')"
            ondragover="kCardDragOver(event)" ondragleave="this.classList.remove('dragover-file')" ondrop="kDropFile(event,'${card.id}')"
            style="border-left-color:${respColor||'var(--b2)'}">
         <button class="kstar ${card.destaque?'active':''}" onclick="kToggleDestaque('${card.id}')" title="Marcar atenção da liderança" style="${isLocked?'display:none':''}">⭐</button>
         <button class="kdel" onclick="kDelete('${card.id}')" title="Remover" style="${isLocked?'display:none':''}">×</button>
         ${atrasado?'<div class="katraso-badge">⏰ ATRASADO</div>':''}
         ${card.destaque?'<div class="kdestaque-badge">⚠️ ATENÇÃO DA LIDERANÇA</div>':''}
+        ${depBloqBadgeHtml('k:'+card.id)}
         <div class="kcard-title">${esc(card.titulo)}</div>
+        ${depMostraHtml(card.dependeDe)}
         <div class="kcard-meta">
           <div class="kresp-wrap">
             ${card.responsavel?`<span class="kav" style="background:${respColor}">${MINIC[card.responsavel]}</span>`:`<span class="kav kav-empty">?</span>`}
@@ -1235,6 +1392,9 @@ function renderKanban(){
         <input type="text" class="kprazo" placeholder="Prazo (dd/mm)" value="${esc(card.prazo||'')}" onchange="kSetPrazo('${card.id}',this.value)" ${isLocked?'readonly':''}>
         <input type="time" class="khora" style="display:${prazoEhHoje(card.prazo)?'block':'none'}" value="${esc(card.hora||'')}" onchange="kSetHora('${card.id}',this.value)" ${isLocked?'readonly':''}>
         <input type="text" class="kobs" placeholder="Observação..." value="${esc(card.obs||'')}" onchange="kSetObs('${card.id}',this.value)" ${isLocked?'readonly':''}>
+        <button class="kdep-btn" onclick="depAbrirCard('${card.id}')" title="Vincular a outra atividade (só faz depois que...)" ${isLocked?'style="display:none"':''}>🔗 Vínculo</button>
+        <button class="kdep-btn pa-card-btn" onclick="paAbrirDeCard('${card.id}')" title="Abrir plano de ação para este card" ${isLocked?'style="display:none"':''}>📋 Plano de ação</button>
+        ${paBadgesHtml('k:'+card.id)}
         ${(card.anexos&&card.anexos.length)?`<div class="kanexos">${card.anexos.map((a,i)=>`
           <div class="kanexo-item">
             <a class="kanexo-link" href="${a.url}" target="_blank" rel="noopener">📎 ${esc(a.nome)}</a>
@@ -1255,11 +1415,19 @@ function renderKanban(){
 }
 
 let _kt;
+let _kanbanBaseline=[];
 function kSaveDebounced(){
   if(isLocked)return;
   clearTimeout(_kt);setConn('saving');
   _kt=setTimeout(async()=>{
-    try{await apiSaveKanban(curDate,cacheKanban);setConn(DEMO_MODE?'demo':'online');toast('Kanban salvo ✓');}
+    const eventos=curDate===todayStr()?diffKanban(_kanbanBaseline,cacheKanban):[];
+    try{
+      await apiSaveKanban(curDate,cacheKanban);setConn(DEMO_MODE?'demo':'online');toast('Kanban salvo ✓');
+      _kanbanBaseline=JSON.parse(JSON.stringify(cacheKanban));
+      eventos.forEach(ev=>apiLog(curDate,ev.membro,`${ev.icone} ${ev.texto}`));
+      if(eventos.length&&document.getElementById('page-balancos').classList.contains('on'))cTimelineCarregar();
+      depRefrescarTudo();
+    }
     catch(e){setConn('offline');toast('⚠️ Erro ao salvar');}
   },600);
 }
@@ -1286,24 +1454,39 @@ function estaAtrasado(prazo,hora,coluna){
 }
 
 // ── INDICADOR DE CAPACIDADE ──
+// Unificado com o widget "Carga de trabalho" da aba Balanços — mesma conta,
+// mesma capacidade configurável (⚙️) e mesmos rótulos em todo o site, pra
+// nunca mostrar um status pra pessoa aqui e outro diferente lá.
 const PESO_COMPLEX={'Alta':3,'Média':2,'Baixa':1};
-function calcularCarga(m){
-  const manual=(cacheMem[m]||{}).ativs||[];
-  const kanban=getKanbanAtivsFor(m);
-  const abertas=[...manual,...kanban].filter(a=>a.status!=='Concluído');
+function calcularCargaDe(mems,cards,m){
+  const manual=(mems[m]&&mems[m].ativs)||[];
+  const kanban=(cards||[]).filter(c=>c.responsavel===m).map(c=>({
+    atividade:c.titulo,prioridade:c.complexidade||'Média',status:kColToStatus(c.coluna)
+  }));
+  const abertas=[...manual,...kanban].filter(a=>a.atividade&&a.status!=='Concluído');
   return abertas.reduce((soma,a)=>soma+(PESO_COMPLEX[a.prioridade]||2),0);
 }
-function nivelCapacidade(carga){
-  if(carga<=4)return{label:'Disponível',emoji:'🟢',cls:'cap-disp'};
-  if(carga<=9)return{label:'Equilibrado',emoji:'🟡',cls:'cap-equil'};
-  return{label:'Sobrecarregado',emoji:'🔴',cls:'cap-sobre'};
+function calcularCarga(m){
+  // Carga do dia sendo visualizado nessa página (curDate) — normalmente hoje.
+  const mems={};MEMBROS.forEach(x=>mems[x]=cacheMem[x]);
+  return calcularCargaDe(mems,cacheKanban,m);
+}
+function nivelCapacidade(pontos,capacidade){
+  const cap=capacidade||CAPACIDADE_PADRAO;
+  const pct=cap>0?Math.round(pontos/cap*100):0;
+  if(pct>=100)return{label:'Sobrecarga',emoji:'🔴',cls:'cap-sobre',pct,status:'sobrecarga'};
+  if(pct>=70)return{label:'Atenção',emoji:'🟡',cls:'cap-equil',pct,status:'atencao'};
+  return{label:'Normal',emoji:'🟢',cls:'cap-disp',pct,status:'normal'};
 }
 function atualizarBadgeCapacidade(m){
   const el=document.getElementById(m+'_capBadge');
   if(!el)return;
-  const cap=nivelCapacidade(calcularCarga(m));
+  const pontos=calcularCarga(m);
+  const capacidade=cacheCargaConfig[m]||CAPACIDADE_PADRAO;
+  const cap=nivelCapacidade(pontos,capacidade);
   el.className='cap-pill '+cap.cls;
   el.textContent=cap.emoji+' '+cap.label;
+  el.title=`${pontos}/${capacidade} pontos de carga (${cap.pct}%)`;
 }
 
 // ── FILTROS DO KANBAN ──
@@ -1362,16 +1545,25 @@ function saveMem(m){
     o.apoioTxt=document.getElementById(m+'_apoioTxt')?.value||'';
     o.ativs=[];
     document.querySelectorAll('#tbody_'+m+' tr:not(.kanban-linked)').forEach(tr=>{
+      const dependeDeAttr=tr.dataset.dependeDe||'';
       o.ativs.push({
+        id:tr.dataset.ativId||('a_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
         atividade:tr.querySelector('.ativ-nome')?.value||'',
         prioridade:tr.querySelector('.ps')?.value||'Média',
         status:tr.querySelector('.ss')?.value||'Pendente',
         prazo:tr.querySelector('.ativ-prazo')?.value||'',
         hora:tr.querySelector('.ativ-hora')?.value||'',
-        obs:tr.querySelector('.ativ-obs')?.value||''
+        obs:tr.querySelector('.ativ-obs')?.value||'',
+        dependeDe:dependeDeAttr?dependeDeAttr.split(',').filter(Boolean):[]
       });
     });
-    try{await apiSaveMem(curDate,m,o);cacheMem[m]=o;setConn(DEMO_MODE?'demo':'online');toast(`Salvo — ${MLABEL[m]} ✓`);buildGrid();atualizarBadgeCapacidade(m);}
+    const eventos=curDate===todayStr()?diffAtividades((cacheMem[m]||{}).ativs,o.ativs):[];
+    try{
+      await apiSaveMem(curDate,m,o);cacheMem[m]=o;setConn(DEMO_MODE?'demo':'online');toast(`Salvo — ${MLABEL[m]} ✓`);buildGrid();atualizarBadgeCapacidade(m);
+      eventos.forEach(ev=>apiLog(curDate,m,`${ev.icone} ${ev.texto}`));
+      if(eventos.length&&document.getElementById('page-balancos').classList.contains('on'))cTimelineCarregar();
+      depRefrescarTudo();
+    }
     catch(e){setConn('offline');toast('⚠️ Erro ao salvar')}
   },600);
 }
@@ -1399,12 +1591,14 @@ async function loadAll(){
     const[day,mems,krow]=await Promise.all([apiGetDay(curDate),apiGetAllMem(curDate),apiGetKanbanRow(curDate)]);
     cacheDay=day;cacheMem=mems;cacheKanban=krow.cards||[];cacheKanbanMeta={transferido:!!krow.transferido};setConn('online');
   }catch(e){setConn('offline');toast('⚠️ Sem conexão com o banco');cacheDay={dados:{},transferido:false};cacheMem={};cacheKanban=[];cacheKanbanMeta={transferido:false}}
+  _kanbanBaseline=JSON.parse(JSON.stringify(cacheKanban));
   isLocked=curDate<todayStr();
   MEMBROS.forEach(m=>loadMem(m));
   buildGrid();
   renderKanban();
   applyLock();
   renderHist();
+  paChecarAlertas();
 }
 
 // ── TRANSFER PENDING ──
@@ -1486,6 +1680,7 @@ async function checkXferKanban(){
   pend.forEach(c=>{if(!cacheKanban.some(x=>x.id===c.id)){cacheKanban.push({...c});count++;}});
   if(count>0){
     try{await apiSaveKanban(curDate,cacheKanban);await apiSetKanbanXfer(curDate);cacheKanbanMeta.transferido=true;}catch(e){}
+    _kanbanBaseline=JSON.parse(JSON.stringify(cacheKanban));
     renderKanban();applyLock();
     return `${count} card(s) do Kanban transferido(s) de dias anteriores.`;
   }
@@ -1531,12 +1726,15 @@ function startPolling(){
     try{
       const[day,mems,krow]=await Promise.all([apiGetDay(curDate),apiGetAllMem(curDate),apiGetKanbanRow(curDate)]);
       cacheDay=day;cacheMem=mems;cacheKanban=krow.cards||[];cacheKanbanMeta={transferido:!!krow.transferido};setConn('online');
+      _kanbanBaseline=JSON.parse(JSON.stringify(cacheKanban));
       isLocked=curDate<todayStr();
       MEMBROS.forEach(m=>loadMem(m));buildGrid();renderKanban();applyLock();
     }catch(e){setConn('offline')}
     if(document.getElementById('page-balancos').classList.contains('on')){
       try{const r=await cCalcular();document.getElementById('cargaBarrasWrap').innerHTML=cBarrasHtml(r);}catch(e){}
+      cTimelineCarregar();
     }
+    if(document.getElementById('page-visao').classList.contains('on'))paChecarAlertas();
   },20000);
 }
 
@@ -1544,8 +1742,6 @@ function startPolling(){
 // CARGA DE TRABALHO — sobrecarga em tempo real (🟢🟡🔴)
 // ══════════════════════════════════════════
 const CAPACIDADE_PADRAO=10;
-const PESO_PRIORIDADE={Alta:3,'Média':2,Baixa:1};
-const PESO_COMPLEXIDADE={Alta:3,'Média':2,Baixa:1};
 let cacheCargaConfig={};
 const demoCargaConfig={};
 
@@ -1572,21 +1768,10 @@ async function cCalcular(){
   const cards=krow.cards||[];
   const porPessoa={};
   MEMBROS.forEach(m=>{
-    const ativs=(mems[m]&&mems[m].ativs)||[];
-    let pontos=0;
-    ativs.forEach(a=>{
-      if(!a.atividade||a.status==='Concluído')return;
-      pontos+=PESO_PRIORIDADE[a.prioridade]||1;
-    });
-    cards.filter(c=>c.responsavel===m&&c.coluna!=='feito').forEach(c=>{
-      pontos+=PESO_COMPLEXIDADE[c.complexidade]||1;
-    });
+    const pontos=calcularCargaDe(mems,cards,m);
     const capacidade=cacheCargaConfig[m]||CAPACIDADE_PADRAO;
-    const pct=capacidade>0?Math.round(pontos/capacidade*100):0;
-    let status='normal';
-    if(pct>=100)status='sobrecarga';
-    else if(pct>=70)status='atencao';
-    porPessoa[m]={pontos,capacidade,pct,status};
+    const info=nivelCapacidade(pontos,capacidade);
+    porPessoa[m]={pontos,capacidade,pct:info.pct,status:info.status};
   });
   return porPessoa;
 }
@@ -1665,6 +1850,537 @@ async function cSalvarCapacidade(m,valor){
   catch(e){toast('⚠️ Erro ao salvar capacidade');}
   const r=await cCalcular();
   document.getElementById('cargaBarrasWrap').innerHTML=cBarrasHtml(r);
+  atualizarBadgeCapacidade(m);
+}
+
+// ══════════════════════════════════════════
+// DEPENDÊNCIAS — "só faz depois que a outra terminar"
+// ══════════════════════════════════════════
+// Cada atividade individual e cada card do Kanban pode depender de uma ou mais
+// outras atividades. Enquanto qualquer dependência não estiver concluída, a
+// atividade aparece marcada em amarelo, indicando "está bloqueada por outra
+// coisa". Assim que a dependência termina, a marca some sozinha.
+// Identificamos cada item por um "ref": "a:<id>" pra atividade individual,
+// "k:<id>" pra card do Kanban — pra não confundir um com o outro.
+
+function depTodasOpcoes(){
+  // Todas as atividades e cards do dia atual, num formato único, pra oferecer no seletor de "depende de..."
+  const opts=[];
+  MEMBROS.forEach(m=>{
+    const ativs=(cacheMem[m]||{}).ativs||[];
+    ativs.forEach(a=>{
+      if(a.id&&a.atividade)opts.push({ref:'a:'+a.id,nome:a.atividade,pessoa:MLABEL[m],concluida:a.status==='Concluído'});
+    });
+  });
+  (cacheKanban||[]).forEach(c=>{
+    if(c.id&&c.titulo)opts.push({ref:'k:'+c.id,nome:c.titulo,pessoa:c.responsavel?MLABEL[c.responsavel]:'Kanban',concluida:c.coluna==='feito'});
+  });
+  return opts;
+}
+function depBuscarPorRef(ref){
+  if(!ref)return null;
+  const[tipo,id]=ref.split(':');
+  if(tipo==='a'){
+    for(const m of MEMBROS){
+      const ativs=(cacheMem[m]||{}).ativs||[];
+      const a=ativs.find(x=>x.id===id);
+      if(a)return{ref,nome:a.atividade,concluida:a.status==='Concluído',tipo:'ativ'};
+    }
+  }else if(tipo==='k'){
+    const c=(cacheKanban||[]).find(x=>x.id===id);
+    if(c)return{ref,nome:c.titulo,concluida:c.coluna==='feito',tipo:'kanban'};
+  }
+  return null;
+}
+function depEstaBloqueado(ref){
+  // Está bloqueado se tem alguma dependência que ainda não terminou.
+  const alvo=depBuscarPorRef(ref);
+  if(!alvo||alvo.concluida)return false;
+  let deps=[];
+  if(ref.startsWith('a:')){
+    const id=ref.slice(2);
+    for(const m of MEMBROS){
+      const a=((cacheMem[m]||{}).ativs||[]).find(x=>x.id===id);
+      if(a){deps=a.dependeDe||[];break;}
+    }
+  }else{
+    const c=(cacheKanban||[]).find(x=>x.id===ref.slice(2));
+    if(c)deps=c.dependeDe||[];
+  }
+  return deps.some(dr=>{const d=depBuscarPorRef(dr);return d&&!d.concluida;});
+}
+function depTemCiclo(refOrigem,refDestino){
+  // Origem quer depender de destino. Testa se destino já depende (direta ou indiretamente) de origem.
+  const visitados=new Set();
+  function visita(ref){
+    if(ref===refOrigem)return true;
+    if(visitados.has(ref))return false;
+    visitados.add(ref);
+    let deps=[];
+    if(ref.startsWith('a:')){
+      const id=ref.slice(2);
+      for(const m of MEMBROS){
+        const a=((cacheMem[m]||{}).ativs||[]).find(x=>x.id===id);
+        if(a){deps=a.dependeDe||[];break;}
+      }
+    }else{
+      const c=(cacheKanban||[]).find(x=>x.id===ref.slice(2));
+      if(c)deps=c.dependeDe||[];
+    }
+    return deps.some(d=>visita(d));
+  }
+  return visita(refDestino);
+}
+function depBloqBadgeHtml(ref){
+  if(!depEstaBloqueado(ref))return'';
+  return'<div class="dep-bloq-badge">🔒 aguardando dependência</div>';
+}
+function depMostraHtml(deps){
+  // Lista compacta "🔗 depende de: X, Y" com risco quem já terminou.
+  if(!Array.isArray(deps)||!deps.length)return'';
+  const partes=deps.map(dr=>{
+    const d=depBuscarPorRef(dr);
+    if(!d)return`<span class="dep-item dep-quebrada" title="Item removido">? removido</span>`;
+    const cls=d.concluida?'dep-ok':'dep-pend';
+    const ico=d.concluida?'✅':'⏳';
+    return`<span class="dep-item ${cls}">${ico} ${esc(d.nome)}</span>`;
+  }).join(' ');
+  return`<div class="dep-mostra-inner">🔗 depende de: ${partes}</div>`;
+}
+function depAtualizarLinhaAtiv(tr){
+  const ativId=tr.dataset.ativId;
+  if(!ativId)return;
+  const ref='a:'+ativId;
+  const deps=(tr.dataset.dependeDe||'').split(',').filter(Boolean);
+  tr.classList.toggle('dep-bloq',depEstaBloqueado(ref));
+  const mostra=tr.querySelector('.dep-mostra');
+  if(mostra)mostra.innerHTML=depMostraHtml(deps);
+  const paMostra=tr.querySelector('.pa-mostra');
+  if(paMostra)paMostra.innerHTML=paBadgesHtml(ref);
+}
+
+// ── Modal de escolha ──
+let depContextoAtual=null; // { origem: 'a:id' | 'k:id', tr?: HTMLTableRowElement }
+
+function depAbrir(btn){
+  // Botão de link ao lado do nome da atividade individual
+  const tr=btn.closest('tr');
+  depContextoAtual={origem:'a:'+tr.dataset.ativId,tr};
+  depMostrarModal();
+}
+function depAbrirCard(cardId){
+  depContextoAtual={origem:'k:'+cardId};
+  depMostrarModal();
+}
+function depMostrarModal(){
+  const modal=document.getElementById('depModal');
+  const origem=depContextoAtual.origem;
+  const alvo=depBuscarPorRef(origem);
+  const depsAtuais=(function(){
+    if(origem.startsWith('a:')){
+      const tr=depContextoAtual.tr;
+      return(tr.dataset.dependeDe||'').split(',').filter(Boolean);
+    }
+    const c=cacheKanban.find(x=>x.id===origem.slice(2));
+    return c?(c.dependeDe||[]):[];
+  })();
+  const opcoes=depTodasOpcoes().filter(o=>o.ref!==origem); // não pode depender de si mesma
+  document.getElementById('depModalTitulo').textContent=alvo?`🔗 Vínculos de "${alvo.nome}"`:'🔗 Vínculos';
+  document.getElementById('depModalLista').innerHTML=opcoes.length?opcoes.map(o=>{
+    const marcada=depsAtuais.includes(o.ref);
+    return`<label class="dep-opt">
+      <input type="checkbox" data-ref="${o.ref}" ${marcada?'checked':''}>
+      <span class="dep-opt-nome">${esc(o.nome)}</span>
+      <span class="dep-opt-pessoa">${esc(o.pessoa)}</span>
+      ${o.concluida?'<span class="dep-opt-status">✅ concluída</span>':'<span class="dep-opt-status dep-opt-pend">⏳ em aberto</span>'}
+    </label>`;
+  }).join(''):'<div class="dep-vazio">Nenhuma outra atividade cadastrada hoje para vincular.</div>';
+  modal.classList.add('on');
+}
+function depFecharModal(){
+  document.getElementById('depModal').classList.remove('on');
+  depContextoAtual=null;
+}
+function depSalvarModal(){
+  if(!depContextoAtual)return;
+  const marcadas=Array.from(document.querySelectorAll('#depModalLista input[type=checkbox]:checked')).map(c=>c.dataset.ref);
+  // Verifica ciclos: nenhuma das novas dependências pode gerar loop
+  for(const ref of marcadas){
+    if(depTemCiclo(depContextoAtual.origem,ref)){
+      const alvo=depBuscarPorRef(ref);
+      toast(`⚠️ Não dá pra vincular a "${alvo?alvo.nome:'essa atividade'}" — daria um loop.`);
+      return;
+    }
+  }
+  const origem=depContextoAtual.origem;
+  if(origem.startsWith('a:')){
+    const tr=depContextoAtual.tr;
+    tr.dataset.dependeDe=marcadas.join(',');
+    const membro=tr.dataset.membro;
+    depFecharModal();
+    saveMem(membro);
+    depAtualizarLinhaAtiv(tr);
+  }else{
+    const c=cacheKanban.find(x=>x.id===origem.slice(2));
+    if(c){
+      c.dependeDe=marcadas;
+      depFecharModal();
+      kSaveDebounced();
+      renderKanban();
+    }
+  }
+  toast(marcadas.length?`🔗 ${marcadas.length} vínculo(s) salvos`:'🔗 Vínculos removidos');
+  depRefrescarTudo();
+}
+
+function depRefrescarTudo(){
+  // Reaplica o "amarelo automático" em todas as atividades e cards da tela
+  MEMBROS.forEach(m=>{
+    document.querySelectorAll('#tbody_'+m+' tr[data-ativ-id]').forEach(tr=>depAtualizarLinhaAtiv(tr));
+  });
+  // Cards do Kanban — rerender é o mais simples e rápido
+  renderKanban();
+}
+
+// ══════════════════════════════════════════
+// LINHA DO TEMPO — eventos do dia, no estilo "08:10 Victor iniciou..."
+// ══════════════════════════════════════════
+// Cada vez que algo relevante é salvo, comparamos o "antes" com o "depois" e
+// registramos só as mudanças que importam (criou, iniciou, concluiu, bloqueado,
+// moveu, removeu) — não cada tecla digitada. Como o site não tem login, pra
+// cards do Kanban a "pessoa" do evento é quem está atribuído ao card (ou
+// "Time", se ninguém estiver); pra atividades individuais, é a aba de quem
+// estava sendo editada.
+function diffAtividades(antigas,novas){
+  const eventos=[];
+  const A={};(antigas||[]).forEach(a=>{if(a.atividade)A[a.atividade]=a;});
+  const N={};(novas||[]).forEach(a=>{if(a.atividade)N[a.atividade]=a;});
+  Object.keys(N).forEach(nome=>{
+    if(!A[nome]){eventos.push({icone:'🆕',texto:`criou a atividade "${nome}"`});return;}
+    if(A[nome].status!==N[nome].status){
+      if(N[nome].status==='Em andamento')eventos.push({icone:'▶️',texto:`iniciou "${nome}"`});
+      else if(N[nome].status==='Concluído')eventos.push({icone:'✅',texto:`concluiu "${nome}"`});
+      else if(N[nome].status==='Pendente')eventos.push({icone:'↩️',texto:`reabriu "${nome}"`});
+    }
+  });
+  Object.keys(A).forEach(nome=>{if(!N[nome])eventos.push({icone:'🗑️',texto:`removeu a atividade "${nome}"`});});
+  return eventos;
+}
+function diffKanban(antigos,novos){
+  const eventos=[];
+  const A={};(antigos||[]).forEach(c=>A[c.id]=c);
+  const N={};(novos||[]).forEach(c=>N[c.id]=c);
+  Object.keys(N).forEach(id=>{
+    const d=N[id],membro=d.responsavel||null;
+    if(!A[id]){eventos.push({membro,icone:'🆕',texto:`criou o card "${d.titulo}"`});return;}
+    const a=A[id];
+    if(a.coluna!==d.coluna){
+      let icone='🔁',texto=`moveu o card "${d.titulo}" para ${KLABEL[d.coluna]||d.coluna}`;
+      if(d.coluna==='feito'){icone='✅';texto=`concluiu o card "${d.titulo}"`;}
+      else if(d.coluna==='bloqueado'){icone='🚫';texto=`bloqueou o card "${d.titulo}"`;}
+      else if(d.coluna==='fazendo'){icone='▶️';texto=`iniciou o card "${d.titulo}"`;}
+      eventos.push({membro,icone,texto});
+    }
+  });
+  Object.keys(A).forEach(id=>{
+    if(!N[id]){const a=A[id];eventos.push({membro:a.responsavel||null,icone:'🗑️',texto:`excluiu o card "${a.titulo}"`});}
+  });
+  return eventos;
+}
+
+function cTimelineHtml(eventos){
+  if(!eventos)return'<div class="bempty">⚠️ Não foi possível carregar a linha do tempo.</div>';
+  if(!eventos.length)return'<div class="bempty">Nenhuma atividade registrada ainda hoje.</div>';
+  return eventos.map(ev=>{
+    const hora=new Date(ev.criado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const quem=ev.membro?MLABEL[ev.membro]:'Time';
+    const cor=ev.membro?MCOLOR[ev.membro]:'#9E9A94';
+    const inic=ev.membro?MINIC[ev.membro]:'--';
+    return`<div class="tl-row">
+      <span class="tl-hora">${hora}</span>
+      <span class="tl-av" style="background:${cor}">${inic}</span>
+      <span class="tl-texto"><b>${esc(quem)}</b> ${esc(ev.acao)}</span>
+    </div>`;
+  }).join('');
+}
+async function cTimelineCarregar(){
+  const el=document.getElementById('timelineConteudo');
+  if(el&&!el.dataset.loaded){el.innerHTML='<div class="scard"><div class="bloading">Carregando linha do tempo...</div></div>';}
+  let eventos=null;
+  try{eventos=await apiGetTimelineHoje();}catch(e){eventos=null;}
+  if(!el)return;
+  el.dataset.loaded='1';
+  el.innerHTML=`
+    <div class="scard">
+      <div class="scard-head"><span class="scard-title">🕐 Linha do tempo de hoje</span></div>
+      <div class="tl-list">${cTimelineHtml(eventos)}</div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════
+// PLANOS DE AÇÃO — 5W2H estruturado
+// ══════════════════════════════════════════
+// Cada plano é uma peça independente de acompanhamento. Pode ser:
+//   (a) criado do zero,
+//   (b) criado a partir de uma atividade individual ou card do Kanban (fica vinculado, pra
+//       aparecer um badge 📋 na atividade original),
+//   (c) sugerido automaticamente quando algum indicador do dia passa de um limite
+//       configurável (ex: mais de 30 pendências, muita coisa bloqueada, muitas atrasadas).
+
+const PA_THRESHOLDS_PADRAO={pendencias:30,bloqueadas:5,atrasadas:5};
+let cacheThresholds={...PA_THRESHOLDS_PADRAO};
+let cachePlanos=[];
+let paFiltroAtual='ativos';
+let paAlertasIgnorados=new Set(); // motivos que o usuário disse "ignorar hoje"
+const demoPlanos=[];
+
+async function apiGetPlanos(){
+  if(DEMO_MODE)return demoPlanos.slice().sort((a,b)=>(b.criado_em||'').localeCompare(a.criado_em||''));
+  const{data,error}=await sb.from('planos_acao').select('*').order('criado_em',{ascending:false});
+  if(error)throw error;
+  return data||[];
+}
+async function apiSavePlano(plano){
+  if(DEMO_MODE){
+    const idx=demoPlanos.findIndex(p=>p.id===plano.id);
+    if(idx>=0)demoPlanos[idx]=plano;else demoPlanos.push(plano);
+    return;
+  }
+  const{error}=await sb.from('planos_acao').upsert(plano,{onConflict:'id'});
+  if(error)throw error;
+}
+async function apiDeletePlano(id){
+  if(DEMO_MODE){const i=demoPlanos.findIndex(p=>p.id===id);if(i>=0)demoPlanos.splice(i,1);return;}
+  const{error}=await sb.from('planos_acao').delete().eq('id',id);
+  if(error)throw error;
+}
+async function apiGetPaThresholds(){
+  if(DEMO_MODE)return {...cacheThresholds};
+  const{data,error}=await sb.from('carga_config').select('membro,capacidade').in('membro',['_pa_pendencias','_pa_bloqueadas','_pa_atrasadas']);
+  if(error)throw error;
+  const r={...PA_THRESHOLDS_PADRAO};
+  (data||[]).forEach(x=>{
+    if(x.membro==='_pa_pendencias')r.pendencias=x.capacidade;
+    if(x.membro==='_pa_bloqueadas')r.bloqueadas=x.capacidade;
+    if(x.membro==='_pa_atrasadas')r.atrasadas=x.capacidade;
+  });
+  return r;
+}
+async function apiSavePaThreshold(chave,valor){
+  // Reaproveita a tabela carga_config (já existe) pra guardar os limites, com um prefixo _pa_.
+  if(DEMO_MODE){cacheThresholds[chave]=valor;return;}
+  const{error}=await sb.from('carga_config').upsert({membro:'_pa_'+chave,capacidade:valor},{onConflict:'membro'});
+  if(error)throw error;
+}
+
+function paNewId(){return 'pa_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)}
+
+async function paCarregar(){
+  try{cachePlanos=await apiGetPlanos();}catch(e){cachePlanos=[];}
+  paRenderizar();
+  paAtualizarNotifDot();
+}
+
+function paPlanosDe(ref){
+  // Todos os planos vinculados a uma atividade/card específico
+  return cachePlanos.filter(p=>p.ref_origem===ref&&p.status!=='cancelado');
+}
+function paBadgesHtml(ref){
+  const ps=paPlanosDe(ref);
+  if(!ps.length)return'';
+  return`<div class="pa-mostra-inner">📋 ${ps.length} plano(s) de ação vinculado(s) <button class="pa-ver-link" onclick="goTab('planos')">ver</button></div>`;
+}
+
+function paRenderizar(){
+  const el=document.getElementById('planosLista');
+  if(!el)return;
+  let lista=cachePlanos;
+  if(paFiltroAtual==='ativos')lista=lista.filter(p=>p.status==='aberto'||p.status==='andamento');
+  else if(paFiltroAtual==='concluido')lista=lista.filter(p=>p.status==='concluido');
+  if(!lista.length){
+    el.innerHTML='<div class="pa-vazio">Nenhum plano de ação nessa categoria.</div>';
+    return;
+  }
+  el.innerHTML=lista.map(p=>{
+    const cor={aberto:'#F5C04D',andamento:'#4A90E2',concluido:'#7BC97F',cancelado:'#B0AEA9'}[p.status]||'#B0AEA9';
+    const lbl={aberto:'Aberto',andamento:'Em andamento',concluido:'Concluído',cancelado:'Cancelado'}[p.status]||p.status;
+    const prazoInfo=p.quando?`📅 ${esc(p.quando)}`:'';
+    const respInfo=p.quem?`👤 ${esc(MLABEL[p.quem]||p.quem)}`:'';
+    const origem=p.ref_origem?paDescreverOrigem(p.ref_origem):(p.origem==='automatico'?'⚠️ Sugestão automática':'');
+    return`<div class="pa-card" data-pa-id="${p.id}">
+      <div class="pa-card-head">
+        <span class="pa-status" style="background:${cor}">${lbl}</span>
+        <span class="pa-data">${p.criado_em?new Date(p.criado_em).toLocaleDateString('pt-BR'):''}</span>
+        <button class="pa-card-menu" onclick="paEditar('${p.id}')" title="Editar">✏️</button>
+        <button class="pa-card-menu" onclick="paExcluir('${p.id}')" title="Excluir">🗑️</button>
+      </div>
+      <div class="pa-card-problema">${esc(p.problema||'(sem descrição do problema)')}</div>
+      ${origem?`<div class="pa-card-origem">${origem}</div>`:''}
+      <div class="pa-card-linha">
+        ${respInfo?`<span class="pa-card-info">${respInfo}</span>`:''}
+        ${prazoInfo?`<span class="pa-card-info">${prazoInfo}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function paDescreverOrigem(ref){
+  const alvo=depBuscarPorRef(ref);
+  if(!alvo)return'🔗 Origem removida';
+  return`🔗 ${alvo.tipo==='ativ'?'Atividade':'Card do Kanban'}: ${esc(alvo.nome)}`;
+}
+function paFiltrar(f){
+  paFiltroAtual=f;
+  document.querySelectorAll('.planos-filtro').forEach(b=>b.classList.toggle('on',b.dataset.fs===f));
+  paRenderizar();
+}
+function paAtualizarNotifDot(){
+  const dot=document.getElementById('notifdot_planos');
+  if(!dot)return;
+  const ativos=cachePlanos.filter(p=>p.status==='aberto'||p.status==='andamento').length;
+  dot.classList.toggle('on',ativos>0);
+  dot.textContent=ativos>0?ativos:'';
+}
+
+// ── Modal 5W2H ──
+let paEditandoId=null;
+function paAbrirNovo(preset){
+  paEditandoId=null;
+  paAbrirModal(preset||{});
+}
+function paAbrirDeAtividade(btn,membro){
+  const tr=btn.closest('tr');
+  const ativId=tr.dataset.ativId;
+  const nome=tr.querySelector('.ativ-nome')?.value||'';
+  paAbrirNovo({
+    ref_origem:'a:'+ativId,
+    problema:nome?`Ação sobre: ${nome}`:'',
+    quem:membro
+  });
+}
+function paAbrirDeCard(cardId){
+  const c=cacheKanban.find(x=>x.id===cardId);
+  if(!c)return;
+  paAbrirNovo({
+    ref_origem:'k:'+cardId,
+    problema:c.titulo?`Ação sobre: ${c.titulo}`:'',
+    quem:c.responsavel||'',
+    quando:c.prazo||''
+  });
+}
+function paEditar(id){
+  const p=cachePlanos.find(x=>x.id===id);
+  if(!p)return;
+  paEditandoId=id;
+  paAbrirModal(p);
+}
+async function paExcluir(id){
+  const p=cachePlanos.find(x=>x.id===id);
+  if(!p)return;
+  if(!confirm(`Excluir o plano "${p.problema||''}"?`))return;
+  try{await apiDeletePlano(id);cachePlanos=cachePlanos.filter(x=>x.id!==id);paRenderizar();paAtualizarNotifDot();depRefrescarTudo();toast('🗑️ Plano de ação excluído');}
+  catch(e){toast('⚠️ Erro ao excluir plano');}
+}
+function paAbrirModal(dados){
+  dados=dados||{};
+  const modal=document.getElementById('paModal');
+  document.getElementById('paModalTitulo').textContent=paEditandoId?'✏️ Editar Plano de Ação':'📋 Novo Plano de Ação';
+  document.getElementById('pa_problema').value=dados.problema||'';
+  document.getElementById('pa_porque').value=dados.porque||'';
+  document.getElementById('pa_onde').value=dados.onde||'';
+  document.getElementById('pa_quando').value=dados.quando||'';
+  document.getElementById('pa_como').value=dados.como||'';
+  document.getElementById('pa_custo').value=dados.custo||'';
+  document.getElementById('pa_status').value=dados.status||'aberto';
+  document.getElementById('pa_quem').innerHTML=`<option value="">Sem responsável</option>${MEMBROS.map(m=>`<option value="${m}" ${dados.quem===m?'selected':''}>${MLABEL[m]}</option>`).join('')}`;
+  modal.dataset.refOrigem=dados.ref_origem||'';
+  modal.dataset.origem=dados.origem||'manual';
+  const origemEl=document.getElementById('paModalOrigem');
+  if(dados.ref_origem){origemEl.textContent='Vinculado a: '+paDescreverOrigem(dados.ref_origem);origemEl.style.display='block';}
+  else if(dados.origem==='automatico'){origemEl.textContent='⚠️ Criado a partir de um alerta automático';origemEl.style.display='block';}
+  else{origemEl.style.display='none';}
+  modal.classList.add('on');
+  setTimeout(()=>document.getElementById('pa_problema').focus(),100);
+}
+function paFecharModal(){
+  document.getElementById('paModal').classList.remove('on');
+  paEditandoId=null;
+}
+async function paSalvarModal(){
+  const modal=document.getElementById('paModal');
+  const problema=document.getElementById('pa_problema').value.trim();
+  if(!problema){toast('⚠️ Descreva pelo menos o problema');document.getElementById('pa_problema').focus();return;}
+  const p={
+    id:paEditandoId||paNewId(),
+    problema,
+    porque:document.getElementById('pa_porque').value.trim(),
+    onde:document.getElementById('pa_onde').value.trim(),
+    quando:document.getElementById('pa_quando').value.trim(),
+    quem:document.getElementById('pa_quem').value,
+    como:document.getElementById('pa_como').value.trim(),
+    custo:document.getElementById('pa_custo').value.trim(),
+    status:document.getElementById('pa_status').value,
+    ref_origem:modal.dataset.refOrigem||null,
+    origem:modal.dataset.origem||'manual',
+    criado_em:(paEditandoId?(cachePlanos.find(x=>x.id===paEditandoId)||{}).criado_em:null)||new Date().toISOString()
+  };
+  try{
+    await apiSavePlano(p);
+    const idx=cachePlanos.findIndex(x=>x.id===p.id);
+    if(idx>=0)cachePlanos[idx]=p;else cachePlanos.unshift(p);
+    paRenderizar();paAtualizarNotifDot();paFecharModal();
+    apiLog(todayStr(),p.quem||null,`📋 ${paEditandoId?'atualizou':'criou'} plano de ação: "${p.problema}"`);
+    if(document.getElementById('page-balancos').classList.contains('on'))cTimelineCarregar();
+    depRefrescarTudo();
+    toast(paEditandoId?'✏️ Plano de ação atualizado':'📋 Plano de ação criado');
+  }catch(e){toast('⚠️ Erro ao salvar plano de ação');}
+}
+
+// ── Alertas automáticos: quando algum indicador do dia passa do limite ──
+function paCalcularIndicadores(){
+  let pend=0,bloq=0,atras=0;
+  MEMBROS.forEach(m=>{
+    const ativs=(cacheMem[m]||{}).ativs||[];
+    ativs.forEach(a=>{
+      if(a.status==='Pendente'||a.status==='Em andamento'){
+        pend++;
+        if(depEstaBloqueado('a:'+a.id))bloq++;
+      }
+    });
+  });
+  (cacheKanban||[]).forEach(c=>{
+    if(c.coluna!=='feito'){
+      pend++;
+      if(c.coluna==='bloqueado'||depEstaBloqueado('k:'+c.id))bloq++;
+      if(estaAtrasado(c.prazo,c.hora,c.coluna))atras++;
+    }
+  });
+  return{pendencias:pend,bloqueadas:bloq,atrasadas:atras};
+}
+function paChecarAlertas(){
+  const wrap=document.getElementById('alertaPlanoWrap');
+  if(!wrap)return;
+  if(curDate!==todayStr()){wrap.innerHTML='';return;}
+  const ind=paCalcularIndicadores();
+  const alertas=[];
+  if(ind.pendencias>=cacheThresholds.pendencias&&!paAlertasIgnorados.has('pendencias'))
+    alertas.push({motivo:'pendencias',texto:`Hoje já são <b>${ind.pendencias} pendências</b> em aberto (limite configurado: ${cacheThresholds.pendencias})`,sugerido:`Reduzir volume de pendências acumuladas (${ind.pendencias} itens em aberto)`});
+  if(ind.bloqueadas>=cacheThresholds.bloqueadas&&!paAlertasIgnorados.has('bloqueadas'))
+    alertas.push({motivo:'bloqueadas',texto:`<b>${ind.bloqueadas} atividades bloqueadas</b> (limite: ${cacheThresholds.bloqueadas})`,sugerido:`Destravar ${ind.bloqueadas} atividades bloqueadas ou aguardando dependência`});
+  if(ind.atrasadas>=cacheThresholds.atrasadas&&!paAlertasIgnorados.has('atrasadas'))
+    alertas.push({motivo:'atrasadas',texto:`<b>${ind.atrasadas} atividades atrasadas</b> (limite: ${cacheThresholds.atrasadas})`,sugerido:`Recuperar ${ind.atrasadas} atividades atrasadas`});
+  if(!alertas.length){wrap.innerHTML='';return;}
+  wrap.innerHTML=alertas.map(a=>`
+    <div class="pa-alerta">
+      <div class="pa-alerta-texto">⚠️ ${a.texto}. Deseja abrir um Plano de Ação?</div>
+      <div class="pa-alerta-btns">
+        <button class="pa-alerta-primary" onclick='paAbrirNovo(${JSON.stringify({origem:"automatico",problema:a.sugerido}).replace(/'/g,"&#39;")})'>📋 Abrir Plano de Ação</button>
+        <button class="pa-alerta-ghost" onclick="paIgnorarAlerta('${a.motivo}')">Ignorar hoje</button>
+      </div>
+    </div>`).join('');
+}
+function paIgnorarAlerta(motivo){
+  paAlertasIgnorados.add(motivo);
+  paChecarAlertas();
 }
 
 // ══════════════════════════════════════════
@@ -1869,5 +2585,79 @@ function bGraficoBacklog(backlogPorDia,dataIni,dataFim){
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:200px">${barras}</svg>`;
 }
 </script>
+
+<!-- Modal de vínculo de dependência -->
+<div class="dep-modal-backdrop" id="depModal" onclick="if(event.target===this)depFecharModal()">
+  <div class="dep-modal">
+    <div class="dep-modal-head">
+      <span id="depModalTitulo">🔗 Vínculos</span>
+      <button class="dep-modal-x" onclick="depFecharModal()" aria-label="Fechar">×</button>
+    </div>
+    <div class="dep-modal-sub">Marque as atividades que <b>precisam ser feitas antes</b> desta.</div>
+    <div class="dep-modal-lista" id="depModalLista"></div>
+    <div class="dep-modal-btns">
+      <button class="dep-btn-primary" onclick="depSalvarModal()">Salvar vínculos</button>
+      <button class="dep-btn-ghost" onclick="depFecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Plano de Ação (5W2H) -->
+<div class="dep-modal-backdrop" id="paModal" onclick="if(event.target===this)paFecharModal()">
+  <div class="dep-modal pa-modal">
+    <div class="dep-modal-head">
+      <span id="paModalTitulo">📋 Novo Plano de Ação</span>
+      <button class="dep-modal-x" onclick="paFecharModal()" aria-label="Fechar">×</button>
+    </div>
+    <div class="pa-modal-origem" id="paModalOrigem"></div>
+    <div class="dep-modal-lista pa-form">
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">What — <b>Problema / Ação</b> *</span>
+        <textarea id="pa_problema" rows="2" placeholder="O que precisa ser feito ou resolvido?"></textarea>
+      </label>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">Why — Por quê é importante?</span>
+        <textarea id="pa_porque" rows="2" placeholder="Qual a razão / o impacto se não fizer?"></textarea>
+      </label>
+      <div class="pa-field-row">
+        <label class="pa-field">
+          <span class="pa-lbl">Who — Responsável</span>
+          <select id="pa_quem"></select>
+        </label>
+        <label class="pa-field">
+          <span class="pa-lbl">When — Prazo</span>
+          <input type="text" id="pa_quando" placeholder="dd/mm ou descreva">
+        </label>
+      </div>
+      <div class="pa-field-row">
+        <label class="pa-field">
+          <span class="pa-lbl">Where — Onde?</span>
+          <input type="text" id="pa_onde" placeholder="Sistema, área, local...">
+        </label>
+        <label class="pa-field">
+          <span class="pa-lbl">How much — Custo</span>
+          <input type="text" id="pa_custo" placeholder="R$ ou opcional">
+        </label>
+      </div>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">How — Como fazer?</span>
+        <textarea id="pa_como" rows="2" placeholder="Passos, método..."></textarea>
+      </label>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">Status</span>
+        <select id="pa_status">
+          <option value="aberto">Aberto</option>
+          <option value="andamento">Em andamento</option>
+          <option value="concluido">Concluído</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </label>
+    </div>
+    <div class="dep-modal-btns">
+      <button class="dep-btn-primary" onclick="paSalvarModal()">Salvar plano</button>
+      <button class="dep-btn-ghost" onclick="paFecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
