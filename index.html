@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Planejamento COT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23FBBF3E'/><stop offset='100%25' stop-color='%23E5484D'/></linearGradient></defs><rect x='1' y='1' width='26' height='26' rx='7' fill='url(%23g)'/><rect x='6.5' y='16' width='3' height='6.5' rx='1' fill='white' opacity='0.95'/><rect x='11.5' y='12' width='3' height='10.5' rx='1' fill='white' opacity='0.95'/><rect x='16.5' y='8' width='3' height='14.5' rx='1' fill='white' opacity='0.95'/><path d='M6 7.5 L9 10.5 L14.5 5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#F7F6F3; --s:#fff; --s2:#F2F0EC; --b:#E8E5DF; --b2:#D4D0C8;
+  --bg:#F3F5F9; --s:#fff; --s2:#F2F0EC; --b:#E8E5DF; --b2:#D4D0C8;
   --t:#1A1916; --t2:#6B6760; --t3:#9E9A94;
   --pu:#7030A0; --pul:#EDE3F5; --pum:#B48FD4;
   --re:#E24B4A; --reb:#FDECEA;
@@ -19,48 +20,140 @@
   --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
   --shm:0 4px 16px rgba(0,0,0,.09);
   --r:8px;
+  --r2:14px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px;line-height:1.5}
+
+/* ── VISÃO GERAL v2 ── */
+.v2-hero{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 22px;gap:20px;flex-wrap:wrap}
+.v2-hero-title{font-size:32px;font-weight:600;color:var(--t);letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.v2-hero-sub{font-size:14px;color:var(--t2)}
+
+.v2-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.v2-metric{background:var(--s);border-radius:var(--r2);padding:18px 20px;box-shadow:var(--sh);position:relative;overflow:hidden;cursor:default;transition:transform .12s,box-shadow .12s}
+.v2-metric:hover{box-shadow:var(--shm)}
+.v2-metric-lbl{font-size:10.5px;font-weight:700;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.v2-metric-value{font-size:34px;font-weight:600;color:var(--t);line-height:1;letter-spacing:-.02em}
+.v2-metric-sub{font-size:12px;color:var(--t3);margin-top:8px}
+.v2-metric-ico{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.v2-metric.blue .v2-metric-ico{background:var(--blb);color:var(--bl)}
+.v2-metric.green .v2-metric-ico{background:var(--grb);color:var(--gr)}
+.v2-metric.yellow .v2-metric-ico{background:var(--yeb);color:#B45309}
+.v2-metric.red .v2-metric-ico{background:var(--reb);color:var(--re)}
+.v2-metric.green .v2-metric-value{color:var(--gr)}
+.v2-metric.yellow .v2-metric-value{color:#B45309}
+.v2-metric.red .v2-metric-value{color:var(--re)}
+
+.v2-two-col{display:grid;grid-template-columns:minmax(300px,1fr) minmax(400px,1.4fr);gap:16px;margin-bottom:20px}
+@media (max-width:900px){.v2-two-col{grid-template-columns:1fr}}
+
+.v2-card{background:var(--s);border-radius:var(--r2);padding:22px;box-shadow:var(--sh)}
+.v2-card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.v2-card-title{font-size:16px;font-weight:600;color:var(--t);margin-bottom:2px}
+.v2-card-sub{font-size:12px;color:var(--t3)}
+.v2-card-link{color:var(--pu);font-size:12.5px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.v2-card-link:hover{text-decoration:underline}
+
+.v2-team{display:flex;flex-direction:column;gap:14px}
+.v2-team-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;cursor:pointer;padding:2px 0;border-radius:6px}
+.v2-team-row:hover{background:rgba(0,0,0,.02)}
+.v2-team-av{width:32px;height:32px;border-radius:50%;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.v2-team-mid{min-width:0}
+.v2-team-name{font-size:13.5px;color:var(--t);font-weight:500}
+.v2-team-bar{height:6px;background:#EEE;border-radius:99px;margin-top:5px;overflow:hidden}
+.v2-team-bar-fill{height:100%;border-radius:99px;transition:width .3s}
+.v2-team-count{font-size:12px;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v2-team-foot{margin-top:14px;padding:11px 13px;background:var(--grb);border-radius:8px;font-size:12px;color:#1B5E20;display:flex;align-items:center;gap:6px}
+.v2-team-foot.warn{background:var(--yeb);color:#8a5b00}
+.v2-team-foot.danger{background:var(--reb);color:#B91C1C}
+.v2-team-foot-sub{color:var(--t3);font-size:11px;display:block;margin-top:2px;font-weight:400}
+.v2-team-foot strong{font-weight:600}
+
+.v2-priorities-filter{border:1px solid var(--b);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--t2);background:var(--s);cursor:pointer;outline:none}
+
+.v2-focus-table{display:flex;flex-direction:column}
+.v2-focus-thead{display:grid;grid-template-columns:1fr 130px 110px 24px;gap:10px;padding:0 8px 8px;border-bottom:1px solid var(--b);font-size:10.5px;font-weight:700;color:var(--t3);letter-spacing:.06em;text-transform:uppercase}
+.v2-focus-row{display:grid;grid-template-columns:1fr 130px 110px 24px;gap:10px;padding:12px 8px;border-bottom:1px solid var(--b);align-items:center;font-size:13px}
+.v2-focus-row:last-child{border-bottom:none}
+.v2-focus-row-title{display:flex;align-items:center;gap:8px;min-width:0}
+.v2-focus-row-title-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t)}
+.v2-focus-prio-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.v2-focus-prio-dot.alta{background:var(--re)}
+.v2-focus-prio-dot.media{background:var(--ye)}
+.v2-focus-prio-dot.baixa{background:var(--gr)}
+.v2-focus-prio-lbl{font-size:10.5px;color:var(--t3);margin-top:1px;display:block}
+.v2-focus-resp{font-size:12.5px;color:var(--t2)}
+.v2-focus-prazo{font-size:12px;color:var(--t2)}
+.v2-focus-prazo.today{color:var(--pu);font-weight:600}
+.v2-focus-prazo.late{color:var(--re);font-weight:600}
+.v2-focus-prazo.tomorrow{color:var(--bl)}
+.v2-focus-empty{padding:36px 12px;text-align:center;color:var(--t3);font-size:13px;font-style:italic}
+.v2-focus-foot{margin-top:12px;font-size:12px;color:var(--t3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.v2-focus-foot a{color:var(--pu);cursor:pointer;text-decoration:none}
+.v2-focus-foot a:hover{text-decoration:underline}
+.v2-focus-more{background:none;border:none;color:var(--t3);cursor:pointer;font-size:16px;padding:0 3px;line-height:1;border-radius:4px}
+.v2-focus-more:hover{background:var(--s2);color:var(--t2)}
+
+/* ── Pseudo-cards do PLANEJAMENTO integrados no Kanban ── */
+.kcard.kplan{
+  background:linear-gradient(180deg,#FBFAFF,#F5F2FA);
+  border:1px dashed var(--pum);
+  border-left:3px solid var(--pu);
+  cursor:grab;position:relative;
+}
+.kcard.kplan:hover{border-color:var(--pu);background:#F8F5FC}
+.kcard.kplan:active{cursor:grabbing}
+.kplan-badge{
+  font-size:9.5px;font-weight:700;color:var(--pu);
+  background:var(--pul);border-radius:4px;
+  padding:2px 7px;display:inline-block;margin-bottom:7px;letter-spacing:.02em;
+  text-transform:uppercase
+}
+.kplan-resp{font-size:12px;color:var(--t2);font-weight:500}
+.kplan-cx{font-size:10.5px}
+.kplan-prazo{font-size:11px;color:var(--t3);margin-top:6px}
 button,input,select,textarea{font-family:inherit;font-size:14px}
 textarea{resize:vertical}
 
-.topbar{position:sticky;top:0;z-index:100;background:var(--s);border-bottom:1px solid var(--b);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.brand{display:flex;align-items:center;gap:8px}
-.brand-icon{width:28px;height:28px;border-radius:6px;background:var(--pu);display:flex;align-items:center;justify-content:center}
-.brand-icon svg{width:14px;height:14px}
-.brand-name{font-size:15px;font-weight:600}
-.brand-name span{color:var(--pu)}
-.topbar-right{display:flex;align-items:center;gap:6px}
+.topbar{position:sticky;top:0;z-index:100;background:var(--s);border-bottom:1px solid var(--b);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(229,72,77,0.20))}
+.brand-icon svg{width:34px;height:34px;display:block}
+.brand-name{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand-name span{color:#E5484D;font-weight:700}
+.brand-sub{display:block;font-size:11px;color:var(--t3);font-weight:400;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
 
-.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;line-height:1}
 .bdg-lock{background:#FFF3E0;color:#E65100;border:1px solid #FFD0A0;display:none}
 .bdg-lock.on{display:inline-flex}
 .bdg-conn{background:var(--grb);color:#1B5E20;border:1px solid #A5D6A7}
 .bdg-conn.saving{background:var(--yeb);color:#5D4037;border-color:#FFD0A0}
 .bdg-conn.offline{background:var(--reb);color:#B71C1C;border-color:#EF9A9A}
 
-.dnav{display:flex;align-items:center;gap:3px}
-.dnav-btn{width:26px;height:26px;border-radius:5px;background:var(--s2);border:1px solid var(--b);color:var(--t2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
-.dnav-btn:hover{background:var(--pul);color:var(--pu);border-color:var(--pum)}
-.dpick{height:26px;padding:0 8px;border-radius:5px;border:1px solid var(--b);background:var(--s2);font-size:12px;font-weight:500;color:var(--t);cursor:pointer;outline:none}
-.dpick:focus{border-color:var(--pu)}
-.tbtn{height:26px;padding:0 10px;border-radius:5px;background:var(--s2);border:1px solid var(--b);font-size:12px;color:var(--t2);cursor:pointer;display:flex;align-items:center;gap:4px}
+.dnav{display:flex;align-items:center;gap:2px;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:2px}
+.dnav-btn{width:26px;height:26px;border-radius:6px;background:transparent;border:none;color:var(--t2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.dnav-btn:hover{background:var(--s);color:var(--pu)}
+.dnav-today{width:auto;padding:0 10px;font-size:11.5px;font-weight:600;color:var(--pu);letter-spacing:.02em}
+.dnav-today:hover{background:var(--pul)}
+.dpick{height:26px;padding:0 10px;border-radius:6px;border:none;background:transparent;font-size:12px;font-weight:500;color:var(--t);cursor:pointer;outline:none}
+.tbtn{height:30px;padding:0 12px;border-radius:8px;background:var(--s);border:1px solid var(--b);font-size:12px;font-weight:500;color:var(--t2);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .12s}
 .tbtn:hover{background:var(--pul);color:var(--pu);border-color:var(--pum)}
 
-.tabs{background:var(--s);border-bottom:1px solid var(--b);display:flex;overflow-x:auto;padding:0 16px}
+.tabs{background:var(--s);border-bottom:1px solid var(--b);display:flex;overflow-x:auto;padding:0 24px;gap:2px}
 .tabs::-webkit-scrollbar{height:0}
-.tab{padding:9px 14px;font-size:13px;font-weight:500;color:var(--t3);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;user-select:none;position:relative}
+.tab{padding:11px 16px;font-size:13px;font-weight:500;color:var(--t3);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;user-select:none;position:relative;transition:color .12s}
 .notif-dot{display:none;width:7px;height:7px;background:var(--re);border-radius:50%;margin-left:6px;vertical-align:middle;position:relative;top:-6px}
 .notif-badge{background:var(--re);color:white;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:.02em}
-.tab:hover{color:var(--pu)}
-.tab.on{color:var(--pu);border-bottom-color:var(--pu)}
+.tab:hover{color:var(--t)}
+.tab.on{color:var(--pu);border-bottom-color:var(--pu);font-weight:600}
 
 .dbanner{display:none;align-items:center;gap:8px;justify-content:center;background:var(--pul);border-bottom:1px solid var(--pum);color:var(--pu);font-size:12.5px;font-weight:500;padding:8px 16px;text-align:center}
 .dbanner code{background:white;padding:1px 6px;border-radius:4px;font-size:11.5px}
 
 .page{display:none}.page.on{display:block}
-.wrap{max-width:920px;margin:0 auto;padding:20px 18px 40px}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 24px 40px}
 
 .xfer{display:none;background:#FFF8E1;border:1px solid #FFD54F;border-radius:var(--r);padding:9px 13px;font-size:13px;color:#5D4037}
 .xfer.on{display:block}
@@ -198,8 +291,91 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 .kcol-count.over{background:var(--reb)!important;color:var(--re)!important;border-color:#f8c0c0!important}
 .kwip-warning{background:var(--reb);color:var(--re);font-size:10.5px;font-weight:600;padding:4px 10px;text-align:center}
 
-.kcard.atrasado{background:#FDECEA;box-shadow:0 0 0 1.5px var(--re),var(--sh)}
-.katraso-badge{background:var(--re);color:white;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:.02em}
+.kcard.atrasado{background:#FFF7E0;box-shadow:0 0 0 1.5px var(--ye),var(--sh)}
+.kcard.muito-atrasado{background:#FDECEA;box-shadow:0 0 0 2px var(--re),var(--sh)}
+.katraso-badge{background:var(--ye);color:#4a3800;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:.02em}
+.katraso-badge.muito{background:var(--re);color:white}
+
+/* atraso nas atividades individuais — pinta a linha INTEIRA */
+tr.ativ-atrasada > td{background:#FFF3D6!important}
+tr.ativ-atrasada > td:first-child{box-shadow:inset 4px 0 0 var(--ye)}
+tr.ativ-muito-atrasada > td{background:#FDE0DD!important}
+tr.ativ-muito-atrasada > td:first-child{box-shadow:inset 4px 0 0 var(--re)}
+tr.ativ-atrasada .ativ-nome,tr.ativ-muito-atrasada .ativ-nome,
+tr.ativ-atrasada .ativ-obs,tr.ativ-muito-atrasada .ativ-obs{background:rgba(255,255,255,0.55)}
+tr.ativ-muito-atrasada .ativ-nome{color:var(--t)}
+.atraso-badge-wrap{margin-top:4px}
+.atraso-badge{display:inline-block;background:var(--ye);color:#4a3800;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.02em}
+.atraso-badge.muito{background:var(--re);color:white}
+
+/* ── Relógio estilo iOS (pill escura, dígitos grandes, monoespaçados) ── */
+.ipclock{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--bg);
+  border:1px solid var(--b);
+  border-radius:10px;padding:4px 10px 4px 8px;margin-top:4px;
+  box-shadow:none;
+  width:auto;
+  position:relative;
+}
+.ipclock-ico{color:var(--t3);font-size:12px;line-height:1;margin-right:2px;opacity:.85}
+.ipclock input[type=time]{
+  background:transparent;border:none;outline:none;
+  color:var(--t) !important;
+  -webkit-text-fill-color:var(--t) !important;
+  font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;
+  padding:2px 0;margin:0;min-width:70px;
+  font-family:-apple-system,SF Pro Display,Segoe UI,system-ui,sans-serif;
+  caret-color:var(--pu);
+}
+/* Chrome/Chromium: força cor escura nos campos internos (hora/minuto/AM-PM) */
+.ipclock input[type=time]::-webkit-datetime-edit,
+.ipclock input[type=time]::-webkit-datetime-edit-fields-wrapper,
+.ipclock input[type=time]::-webkit-datetime-edit-text,
+.ipclock input[type=time]::-webkit-datetime-edit-hour-field,
+.ipclock input[type=time]::-webkit-datetime-edit-minute-field,
+.ipclock input[type=time]::-webkit-datetime-edit-ampm-field{
+  color:var(--t) !important;
+  -webkit-text-fill-color:var(--t) !important;
+  opacity:1 !important;
+}
+.ipclock input[type=time]::-webkit-datetime-edit-hour-field:focus,
+.ipclock input[type=time]::-webkit-datetime-edit-minute-field:focus,
+.ipclock input[type=time]::-webkit-datetime-edit-ampm-field:focus{
+  background:var(--pul);color:var(--pu) !important;-webkit-text-fill-color:var(--pu) !important;border-radius:3px;outline:none
+}
+.ipclock input[type=time]::-webkit-calendar-picker-indicator{
+  filter:none;cursor:pointer;opacity:.55;
+  margin-left:2px;
+}
+.ipclock input[type=time]:focus{outline:none}
+.ipclock input[type=time]:hover::-webkit-calendar-picker-indicator{opacity:1}
+.ipclock:hover{border-color:var(--pum)}
+.ipclock:focus-within{border-color:var(--pu);box-shadow:0 0 0 3px var(--pul)}
+.ipclock.readonly{opacity:.7}
+.ipclock.readonly input{pointer-events:none}
+/* Fallback universal: quando o campo está vazio, escondemos o placeholder
+   nativo e mostramos nosso "--:--" claro por cima. */
+.ipclock.ipclock-empty input[type=time]{
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+}
+.ipclock-fake{
+  position:absolute;
+  left:26px;top:50%;transform:translateY(-50%);
+  color:var(--t3);
+  font:600 13px/1 -apple-system,'SF Pro Display',Segoe UI,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+  pointer-events:none;
+  display:none;
+  z-index:1;
+  user-select:none;
+}
+.ipclock.ipclock-empty .ipclock-fake{display:block}
+/* Nas linhas atrasadas mantém consistência visual */
+tr.ativ-atrasada .ipclock,tr.ativ-muito-atrasada .ipclock,
+.kcard.atrasado .ipclock,.kcard.muito-atrasado .ipclock{background:rgba(255,255,255,0.65);border-color:rgba(0,0,0,0.08)}
 
 .kfilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .kfilters select{border:1px solid var(--b);border-radius:6px;padding:6px 9px;font-size:12.5px;color:var(--t2);background:var(--s);outline:none;cursor:pointer}
@@ -415,7 +591,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .kprazo{width:100%;border:1px solid var(--b);border-radius:5px;padding:4px 6px;font-size:11.5px;color:var(--t2);background:var(--s2);outline:none;margin-top:6px}
 .kprazo:focus{border-color:var(--pu)}
 .kprazo[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
-.khora{width:100%;border:1px solid var(--b);border-radius:5px;padding:4px 6px;font-size:11.5px;color:var(--t2);background:var(--s2);outline:none;margin-top:4px;display:none}
+.khora{width:100%;border:1px solid var(--b);border-radius:5px;padding:4px 6px;font-size:11.5px;color:var(--t2);background:var(--s2);outline:none;margin-top:4px;display:block}
 .khora:focus{border-color:var(--pu)}
 .khora[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
 .kobs{width:100%;border:1px solid var(--b);border-radius:5px;padding:4px 6px;font-size:11.5px;color:var(--t2);background:var(--s2);outline:none;margin-top:6px}
@@ -432,8 +608,14 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .kanexo-add{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;padding:6px;border:1px dashed var(--b2);border-radius:6px;font-size:11px;color:var(--t3);cursor:pointer;transition:all .12s}
 .kanexo-add:hover{border-color:var(--pu);color:var(--pu);background:var(--pul)}
 .kanexo-add.hid{display:none}
-.kcard.dragover-file{box-shadow:0 0 0 2px var(--pu),var(--sh)!important;background:var(--pul)!important}
-.ativ-hora{width:100%;margin-top:4px;border:1px solid var(--b);border-radius:5px;padding:4px 5px;font-size:12px;color:var(--t2);background:var(--s2);outline:none;display:none}
+.kcard.dragover-file{box-shadow:0 0 0 2px var(--pu),var(--shm)!important;background:var(--pul)!important;transform:scale(1.02);transition:transform .15s,box-shadow .15s,background .15s}
+
+/* ── Efeitos visuais durante drag & drop ── */
+.kcard.kcard-dragging{opacity:.4;transform:scale(.95);transition:opacity .12s,transform .12s}
+.kcol-body.dragover{background:rgba(124,58,237,.05);border-radius:0 0 16px 16px;transition:background .12s}
+/* Suaviza todas as transições de entrada/saída de cards */
+.kcard{transition:box-shadow .15s,transform .12s,background .15s}
+.ativ-hora{width:100%;margin-top:4px;border:1px solid var(--b);border-radius:5px;padding:4px 5px;font-size:12px;color:var(--t2);background:var(--s2);outline:none;display:block}
 .ativ-hora:focus{border-color:var(--pu)}
 
 .dt tr.kanban-linked td{background:var(--pul)!important}
@@ -461,14 +643,24 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 <div class="topbar" id="appTopbar" style="display:none">
   <div class="brand">
     <div class="brand-icon">
-      <svg fill="none" viewBox="0 0 14 14" stroke="white" stroke-width="2">
-        <rect x="1" y="1" width="5" height="5" rx="1"/>
-        <rect x="8" y="1" width="5" height="5" rx="1"/>
-        <rect x="1" y="8" width="5" height="5" rx="1"/>
-        <rect x="8" y="8" width="5" height="5" rx="1"/>
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fundo circular com gradiente amarelo → vermelho -->
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FBBF3E"/>
+            <stop offset="100%" stop-color="#E5484D"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="26" height="26" rx="7" fill="url(#brandGrad)"/>
+        <!-- Barras crescentes (gestão / performance) -->
+        <rect x="6.5" y="16" width="3" height="6.5" rx="1" fill="white" opacity="0.95"/>
+        <rect x="11.5" y="12" width="3" height="10.5" rx="1" fill="white" opacity="0.95"/>
+        <rect x="16.5" y="8" width="3" height="14.5" rx="1" fill="white" opacity="0.95"/>
+        <!-- Check no topo (missão cumprida) -->
+        <path d="M6 7.5 L9 10.5 L14.5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
     </div>
-    <div class="brand-name">Planejamento <span>COT</span></div>
+    <div class="brand-name">Planejamento <span>COT</span><span class="brand-sub">Central de Operações do Time</span></div>
   </div>
   <div class="topbar-right">
     <div class="bdg bdg-lock" id="lockBadge">🔒 Dia bloqueado</div>
@@ -477,6 +669,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
       <button class="dnav-btn" onclick="navDay(-1)">‹</button>
       <input type="date" class="dpick" id="datePicker" onchange="changeDate()">
       <button class="dnav-btn" onclick="navDay(1)">›</button>
+      <button class="dnav-btn dnav-today" onclick="navToday()" title="Voltar para hoje">Hoje</button>
     </div>
     <button class="tbtn" onclick="exportarBackup()">⬇ Backup</button>
     <button class="tbtn" onclick="openHist()">📋 Histórico</button>
@@ -507,9 +700,43 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 <div class="page on" id="page-visao">
 <div class="wrap">
   <div id="alertaPlanoWrap"></div>
-  <div class="chips" id="summaryChips"></div>
-  <div class="sec-lbl">VISÃO DO TIME</div>
-  <div class="mgrid" id="membersGrid"></div>
+
+  <div class="v2-hero">
+    <div>
+      <h1 class="v2-hero-title" id="v2Greeting">Bom dia, time.</h1>
+      <div class="v2-hero-sub">Aqui está o pulso da operação para hoje.</div>
+    </div>
+  </div>
+
+  <div class="v2-metrics" id="v2Metrics"></div>
+
+  <div class="v2-two-col">
+    <div class="v2-card">
+      <div class="v2-card-head">
+        <div>
+          <div class="v2-card-title">Visão do time</div>
+          <div class="v2-card-sub">Progresso individual de hoje</div>
+        </div>
+        <a class="v2-card-link" onclick="document.getElementById('v2Team').scrollIntoView({behavior:'smooth'})">Ver equipe →</a>
+      </div>
+      <div class="v2-team" id="v2Team"></div>
+      <div class="v2-team-foot" id="v2TeamFoot"></div>
+    </div>
+
+    <div class="v2-card">
+      <div class="v2-card-head">
+        <div>
+          <div class="v2-card-title">Prioridades em foco</div>
+          <div class="v2-card-sub">Itens que pedem atenção imediata</div>
+        </div>
+        <select class="v2-priorities-filter" id="v2FocusFilter" onchange="renderV2Focus()">
+          <option value="">Todos os responsáveis</option>
+        </select>
+      </div>
+      <div class="v2-focus-table" id="v2Focus"></div>
+      <div class="v2-focus-foot" id="v2FocusFoot"></div>
+    </div>
+  </div>
 </div>
 </div>
 
@@ -676,14 +903,53 @@ function addDays(s,n){const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,
 
 // ── PRAZO COM HORA (quando o prazo é hoje) ──
 function prazoEhHoje(prazoStr){
-  if(!prazoStr)return false;
-  const m=String(prazoStr).trim().match(/^(\d{1,2})\/(\d{1,2})$/);
-  if(!m)return false;
-  const dia=parseInt(m[1],10),mes=parseInt(m[2],10);
-  const hoje=new Date();
-  return dia===hoje.getDate()&&mes===(hoje.getMonth()+1);
+  const iso=normalizarPrazo(prazoStr);
+  if(!iso)return false;
+  return iso===todayStr();
+}
+// Normaliza qualquer forma de prazo pro formato ISO "YYYY-MM-DD".
+// Aceita: "" | "YYYY-MM-DD" (novo, do date picker) | "dd/mm" (antigo, sem ano — assume ano atual)
+// | "dd/mm/yyyy" (uma outra forma antiga que aparece em alguns lugares).
+function normalizarPrazo(prazo){
+  if(!prazo)return '';
+  const s=String(prazo).trim();
+  if(!s)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const m1=s.match(/^(\d{1,2})\/(\d{1,2})$/);
+  if(m1){const ano=new Date().getFullYear();return `${ano}-${m1[2].padStart(2,'0')}-${m1[1].padStart(2,'0')}`;}
+  const m2=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m2)return `${m2[3]}-${m2[2].padStart(2,'0')}-${m2[1].padStart(2,'0')}`;
+  return '';
+}
+// Calcula o nível de atraso baseado em prazo + hora + situação (status/coluna).
+// Retorna: null (no prazo ou sem prazo), ou {nivel: 'atrasado'|'muito-atrasado', dias: N}.
+// 'atrasado' (amarelo) = passou do prazo mas menos de 7 dias
+// 'muito-atrasado' (vermelho) = 7 dias ou mais atrasado
+function computarAtraso(prazo,hora,situacao){
+  // Concluído / Feito nunca conta como atrasado
+  if(situacao==='feito'||situacao==='Concluído')return null;
+  const iso=normalizarPrazo(prazo);
+  if(!iso)return null;
+  const[y,m,d]=iso.split('-').map(Number);
+  const prazoDt=new Date(y,m-1,d);
+  if(hora){
+    const hm=String(hora).split(':').map(Number);
+    prazoDt.setHours(hm[0]||0,hm[1]||0,0,0);
+  }else{
+    prazoDt.setHours(23,59,59,999);
+  }
+  const agora=new Date();
+  if(prazoDt.getTime()>=agora.getTime())return null;
+  // Diferença em dias-calendário (mais intuitivo que floor de ms — se venceu ontem, mostra "1d")
+  const inicioPrazo=new Date(y,m-1,d);inicioPrazo.setHours(0,0,0,0);
+  const inicioHoje=new Date();inicioHoje.setHours(0,0,0,0);
+  const dias=Math.round((inicioHoje.getTime()-inicioPrazo.getTime())/(1000*60*60*24));
+  const diasReais=Math.max(1,dias); // se venceu hoje mais cedo, mostra "1d" em vez de "0d"
+  return{nivel:diasReais>=7?'muito-atrasado':'atrasado',dias:diasReais};
 }
 function toggleHoraVis(prazoEl,horaEl){
+  // Mantido pra retrocompatibilidade com formulários antigos (Prioridades Top 3),
+  // mas nas atividades e cards a hora agora fica sempre visível.
   if(!prazoEl||!horaEl)return;
   horaEl.style.display=prazoEhHoje(prazoEl.value)?'block':'none';
 }
@@ -699,6 +965,132 @@ function setConn(s){
 }
 let _tt;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('on'),2000)}
+
+// ── 🎉 Confete quando algo é concluído (Kanban feito, atividade Concluído) ──
+function dispararConfete(x,y){
+  const colors=['#7C3AED','#10B981','#F59E0B','#3B82F6','#EF4444'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');
+    p.style.cssText=`
+      position:fixed;left:${x||window.innerWidth/2}px;top:${y||window.innerHeight/2}px;
+      width:${Math.random()*8+5}px;height:${Math.random()*8+5}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'3px'};
+      pointer-events:none;z-index:10000;
+      transition:transform .8s cubic-bezier(.1,.8,.3,1),opacity .8s ease;
+    `;
+    document.body.appendChild(p);
+    const angle=Math.random()*Math.PI*2;
+    const dist=Math.random()*100+40;
+    const tx=Math.cos(angle)*dist;
+    const ty=Math.sin(angle)*dist-30;
+    requestAnimationFrame(()=>{
+      p.style.transform=`translate(${tx}px,${ty}px) rotate(${Math.random()*360}deg) scale(0)`;
+      p.style.opacity='0';
+    });
+    setTimeout(()=>p.remove(),850);
+  }
+}
+
+// ── 🔢 Anima números dos cards do Balanços de 0 até o valor final ──
+function animarContadores(){
+  document.querySelectorAll('.bcard-bold-num').forEach(el=>{
+    if(el.dataset.animado)return; // não reanima em rerenders
+    const target=parseInt(el.textContent)||0;
+    if(isNaN(target)||target===0)return;
+    el.dataset.animado='1';
+    const suffix=el.dataset.suffix||'';
+    let current=0;
+    const increment=Math.max(1,Math.ceil(target/15));
+    const timer=setInterval(()=>{
+      current+=increment;
+      if(current>=target){el.textContent=target+suffix;clearInterval(timer);}
+      else el.textContent=current+suffix;
+    },25);
+  });
+}
+
+// ── 📅 Botão "Hoje" (volta ao dia atual num clique) ──
+function navToday(){
+  curDate=todayStr();
+  document.getElementById('datePicker').value=curDate;
+  changeDate();
+  toast('📅 Voltou para hoje');
+}
+
+// ── 📝 Auto-resize de qualquer textarea conforme o usuário digita ──
+document.addEventListener('input',function(e){
+  if(e.target.tagName==='TEXTAREA'){
+    e.target.style.height='auto';
+    e.target.style.height=(e.target.scrollHeight+2)+'px';
+  }
+});
+
+// ── ⌨️ Atalhos globais: ESC fecha modais, Ctrl+S confirma que salvou ──
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(typeof closeHist==='function')closeHist();
+    if(typeof depFecharModal==='function')depFecharModal();
+    if(typeof paFecharModal==='function')paFecharModal();
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
+    e.preventDefault();
+    toast('💾 Alterações salvas com sucesso!');
+  }
+});
+
+// ── ⏰ Fallback universal: força "--:--" em BRANCO quando o input time está vazio.
+// Em Chrome usamos os pseudo-elementos ::-webkit-datetime-edit-*, mas Safari e
+// Firefox não suportam esses seletores — nesses navegadores o placeholder "--:--"
+// nativo aparece em cinza escuro contra o fundo preto do relógio, quase invisível.
+// A solução: quando o campo está vazio, escondemos o texto nativo (color:transparent
+// via a classe .ipclock-empty) e mostramos um <span class="ipclock-fake">--:--</span>
+// posicionado por cima, em branco puro. Funciona em qualquer navegador.
+function ipclockAtualizar(inp){
+  if(!inp)return;
+  const wrap=inp.closest('.ipclock');
+  if(!wrap)return;
+  const vazio=!inp.value;
+  wrap.classList.toggle('ipclock-empty',vazio);
+  // Garante que o <span> fake existe dentro do wrapper (idempotente)
+  if(!wrap.querySelector('.ipclock-fake')){
+    const fake=document.createElement('span');
+    fake.className='ipclock-fake';
+    fake.textContent='--:--';
+    fake.setAttribute('aria-hidden','true');
+    wrap.appendChild(fake);
+  }
+}
+function ipclockAtualizarTodos(){
+  document.querySelectorAll('.ipclock input[type=time]').forEach(ipclockAtualizar);
+}
+// Reage a qualquer mudança de valor (delegation → funciona pra inputs criados depois)
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.matches&&e.target.matches('.ipclock input[type=time]'))
+    ipclockAtualizar(e.target);
+});
+document.addEventListener('change',function(e){
+  if(e.target&&e.target.matches&&e.target.matches('.ipclock input[type=time]'))
+    ipclockAtualizar(e.target);
+});
+// Detecta relógios recém-criados via re-render (renderKanban, loadMem etc.)
+if(typeof MutationObserver!=='undefined'){
+  const _ipObs=new MutationObserver(function(muts){
+    for(const m of muts){
+      for(const n of m.addedNodes){
+        if(n.nodeType!==1)continue;
+        if(n.matches&&n.matches('.ipclock input[type=time]'))ipclockAtualizar(n);
+        if(n.querySelectorAll){
+          n.querySelectorAll('.ipclock input[type=time]').forEach(ipclockAtualizar);
+        }
+      }
+    }
+  });
+  // Começa a observar assim que o body existe
+  const startObs=()=>{if(document.body){_ipObs.observe(document.body,{childList:true,subtree:true});ipclockAtualizarTodos();}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startObs);
+  else startObs();
+}
 
 // ── API (alterna entre Supabase real e dados locais de demonstração) ──
 async function apiGetDay(d){
@@ -868,69 +1260,185 @@ function applyLock(){
 
 // ── VISÃO GERAL ──
 function buildGrid(){
-  const grid=document.getElementById('membersGrid');
-  let tot=0,alta=0,comp=0,apoioCount=0;
+  renderV2Greeting();
+  renderV2Metrics();
+  renderV2Team();
+  renderV2Focus();
+}
+
+function renderV2Greeting(){
+  const el=document.getElementById('v2Greeting');if(!el)return;
+  const h=new Date().getHours();
+  const s=h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  el.textContent=`${s}, time.`;
+}
+
+function renderV2Metrics(){
+  const el=document.getElementById('v2Metrics');if(!el)return;
+  let total=0,concluidas=0,pendentes=0,andamento=0,alta_pend=0,bloqueadas=0;
   MEMBROS.forEach(m=>{
-    const a=[...((cacheMem[m]||{}).ativs||[]),...getKanbanAtivsFor(m)];
-    tot+=a.length;alta+=a.filter(x=>x.prioridade==='Alta').length;
-    if(a.length>0&&a.every(x=>x.status==='Concluído'))comp++;
-    if((cacheMem[m]||{}).apoioCk)apoioCount++;
+    const ativs=[...(((cacheMem[m]||{}).ativs)||[]),...getKanbanAtivsFor(m)];
+    ativs.forEach(a=>{
+      if(!a.atividade)return;
+      total++;
+      if(a.status==='Concluído')concluidas++;
+      else if(a.status==='Em andamento')andamento++;
+      else {pendentes++;if(a.prioridade==='Alta')alta_pend++;}
+    });
   });
-  document.getElementById('summaryChips').innerHTML=`
-    <div class="chip">👥 <strong>${MEMBROS.length}</strong> membros</div>
-    <div class="chip">📋 <strong>${tot}</strong> atividades</div>
-    <div class="chip">✅ <strong>${comp}/${MEMBROS.length}</strong> planos completos</div>
-    ${alta>0?`<div class="chip red">🔴 <strong>${alta}</strong> alta prioridade</div>`:''}
-    ${apoioCount>0?`<div class="chip red">🆘 <strong>${apoioCount}</strong> precisando de apoio</div>`:''}
-  `;
-  grid.innerHTML='';
+  (cacheKanban||[]).forEach(c=>{
+    if(c.coluna==='bloqueado')bloqueadas++;
+    else if(depEstaBloqueado&&depEstaBloqueado('k:'+c.id))bloqueadas++;
+  });
   MEMBROS.forEach(m=>{
-    const o=cacheMem[m]||{};
-    const ativs=[...(o.ativs||[]),...getKanbanAtivsFor(m)];
-    const color=MCOLOR[m],ini=MINIC[m],label=MLABEL[m];
-    let stag='n',stxt='Sem atividades',dc='e';
-    if(ativs.length>0){
-      const ok=ativs.every(a=>a.status==='Concluído');
-      const and=ativs.some(a=>a.status==='Em andamento');
-      const pend=ativs.some(a=>a.status==='Pendente');
-      if(ok){stag='g';stxt='Concluído';dc='g';}
-      else if(and){stag='b';stxt='Em andamento';dc='g';}
-      else if(pend){stag='r';stxt='Pendente';dc='y';}
-    }
-    const cap=nivelCapacidade(calcularCarga(m));
-    const precisaApoio=!!o.apoioCk;
-    const temNovaAtribuicao=cacheKanban.some(c=>c.responsavel===m&&c.visto===false);
-    const prev=ativs.slice(0,3);
-    const card=document.createElement('div');
-    card.className='mcard'+(precisaApoio?' apoio':'');
-    card.onclick=()=>goTab(m);
-    card.innerHTML=`
-      <div class="mcard-head">
-        <div class="mcard-left">
-          <div class="mav" style="background:${color}">${ini}</div>
-          <div><div class="mav-name">${label}</div><div class="mav-sub">${ativs.length} atividade${ativs.length!==1?'s':''}</div></div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-          <div class="mstatus ${dc}"></div>
-          <span class="cap-pill ${cap.cls}">${cap.emoji} ${cap.label}</span>
-        </div>
-      </div>
-      <div class="mcard-body">
-        ${temNovaAtribuicao?'<div class="notif-badge">🔔 NOVA ATRIBUIÇÃO NO KANBAN</div>':''}
-        ${precisaApoio?'<div class="apoio-badge">🆘 PRECISA DE APOIO</div>':''}
-        ${ativs.length===0?'<div class="mempty">Sem atividades registradas</div>':
-          prev.map(a=>`<div class="mtask"><div class="mdot" style="background:${a.prioridade==='Alta'?'var(--re)':a.prioridade==='Baixa'?'var(--gr)':'var(--ye)'}"></div><span class="mtask-text">${esc(a.atividade||'—')}</span></div>`).join('')
-          +(ativs.length>3?`<div style="font-size:11px;color:var(--t3);margin-top:3px">+${ativs.length-3} mais...</div>`:'')
-        }
-      </div>
-      <div class="mcard-foot">
-        <span class="mcount">${isLocked?'🔒 ':''}</span>
-        <span class="mtag ${stag}">${stxt}</span>
-        <span class="mopen">Abrir →</span>
-      </div>
-    `;
-    grid.appendChild(card);
+    const ativs=((cacheMem[m]||{}).ativs)||[];
+    ativs.forEach(a=>{if(a.id&&depEstaBloqueado&&depEstaBloqueado('a:'+a.id)&&a.status!=='Concluído')bloqueadas++;});
   });
+  const pctConcl=total?Math.round(concluidas/total*100):0;
+
+  el.innerHTML=`
+    <div class="v2-metric blue">
+      <div class="v2-metric-ico">📊</div>
+      <div class="v2-metric-lbl">Atividades hoje</div>
+      <div class="v2-metric-value">${total}</div>
+      <div class="v2-metric-sub">${andamento} em andamento</div>
+    </div>
+    <div class="v2-metric green">
+      <div class="v2-metric-ico">✓</div>
+      <div class="v2-metric-lbl">Concluídas</div>
+      <div class="v2-metric-value">${concluidas}</div>
+      <div class="v2-metric-sub">${pctConcl}% do planejado</div>
+    </div>
+    <div class="v2-metric yellow">
+      <div class="v2-metric-ico">⏱</div>
+      <div class="v2-metric-lbl">Pendentes</div>
+      <div class="v2-metric-value">${pendentes}</div>
+      <div class="v2-metric-sub">${alta_pend?`${alta_pend} com alta prioridade`:'—'}</div>
+    </div>
+    <div class="v2-metric red">
+      <div class="v2-metric-ico">🔒</div>
+      <div class="v2-metric-lbl">Bloqueadas</div>
+      <div class="v2-metric-value">${bloqueadas}</div>
+      <div class="v2-metric-sub">${bloqueadas?'Requerem atenção':'—'}</div>
+    </div>`;
+}
+
+function renderV2Team(){
+  const el=document.getElementById('v2Team');if(!el)return;
+  // Barra por pessoa: % de atividades concluídas / total das dela hoje (planejadas + kanban)
+  let sobrecarregados=[];
+  el.innerHTML=MEMBROS.map(m=>{
+    const ativs=[...(((cacheMem[m]||{}).ativs)||[]),...getKanbanAtivsFor(m)].filter(a=>a.atividade);
+    const total=ativs.length;
+    const conc=ativs.filter(a=>a.status==='Concluído').length;
+    const pct=total?Math.round(conc/total*100):0;
+    const cap=nivelCapacidade(calcularCarga(m),cacheCargaConfig[m]);
+    if(cap.status==='sobrecarga')sobrecarregados.push(MLABEL[m]);
+    return`<div class="v2-team-row" onclick="goTab('${m}')">
+      <div class="v2-team-av" style="background:${MCOLOR[m]}">${MINIC[m]}</div>
+      <div class="v2-team-mid">
+        <div class="v2-team-name">${MLABEL[m]}</div>
+        <div class="v2-team-bar"><div class="v2-team-bar-fill" style="width:${pct}%;background:${MCOLOR[m]}"></div></div>
+      </div>
+      <div class="v2-team-count">${conc}/${total} atividade${total===1?'':'s'}</div>
+    </div>`;
+  }).join('');
+  const foot=document.getElementById('v2TeamFoot');
+  if(!foot)return;
+  if(sobrecarregados.length===0){
+    foot.className='v2-team-foot';
+    foot.innerHTML=`✅ <span><strong>Capacidade saudável</strong><span class="v2-team-foot-sub">Ninguém do time está sobrecarregado</span></span>`;
+  }else{
+    foot.className='v2-team-foot danger';
+    foot.innerHTML=`🚨 <span><strong>${sobrecarregados.length===1?'1 pessoa sobrecarregada':`${sobrecarregados.length} pessoas sobrecarregadas`}</strong><span class="v2-team-foot-sub">${sobrecarregados.join(', ')}</span></span>`;
+  }
+}
+
+let v2FocusLimit=6;
+function renderV2Focus(){
+  const el=document.getElementById('v2Focus');if(!el)return;
+  // Popula o filtro (só uma vez)
+  const filtroSel=document.getElementById('v2FocusFilter');
+  if(filtroSel&&filtroSel.options.length<=1){
+    MEMBROS.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=MLABEL[m];filtroSel.appendChild(o);});
+  }
+  const filtro=filtroSel?filtroSel.value:'';
+  // Coleta tudo em um formato uniforme
+  const itens=[];
+  MEMBROS.forEach(m=>{
+    ((cacheMem[m]||{}).ativs||[]).forEach(a=>{
+      if(a.atividade&&a.status!=='Concluído')itens.push({
+        titulo:a.atividade,prioridade:a.prioridade||'Média',status:a.status,
+        prazo:a.prazo||'',hora:a.hora||'',respM:m,tipo:'ativ'
+      });
+    });
+  });
+  (cacheKanban||[]).forEach(c=>{
+    if(c.coluna!=='feito'&&c.titulo)itens.push({
+      titulo:c.titulo,prioridade:c.complexidade||'Média',status:kColToStatus(c.coluna),
+      prazo:c.prazo||'',hora:c.hora||'',respM:c.responsavel||'',tipo:'kanban'
+    });
+  });
+  const filtrados=filtro?itens.filter(i=>i.respM===filtro):itens;
+  // Ordena: alta prioridade + atrasado primeiro
+  filtrados.sort((a,b)=>{
+    const scoreA=(a.prioridade==='Alta'?0:a.prioridade==='Média'?1:2)+(computarAtraso(a.prazo,a.hora,a.status)?-5:0);
+    const scoreB=(b.prioridade==='Alta'?0:b.prioridade==='Média'?1:2)+(computarAtraso(b.prazo,b.hora,b.status)?-5:0);
+    return scoreA-scoreB;
+  });
+  const visiveis=filtrados.slice(0,v2FocusLimit);
+  if(visiveis.length===0){
+    el.innerHTML='<div class="v2-focus-empty">Sem prioridades pendentes 🎉</div>';
+  }else{
+    el.innerHTML=`
+      <div class="v2-focus-thead">
+        <div>Atividade</div><div>Responsável</div><div>Prazo</div><div></div>
+      </div>
+      ${visiveis.map(i=>{
+        const pKey=i.prioridade==='Alta'?'alta':i.prioridade==='Baixa'?'baixa':'media';
+        return`<div class="v2-focus-row">
+          <div class="v2-focus-row-title">
+            <span class="v2-focus-prio-dot ${pKey}"></span>
+            <div style="min-width:0">
+              <div class="v2-focus-row-title-txt">${esc(i.titulo)}</div>
+              <span class="v2-focus-prio-lbl">${i.prioridade} prioridade</span>
+            </div>
+          </div>
+          <div class="v2-focus-resp">${i.respM?esc(MLABEL[i.respM]):'<span style="color:var(--t3)">Sem atribuição</span>'}</div>
+          <div class="v2-focus-prazo ${formatPrazoClass(i.prazo,i.hora,i.status)}">${formatPrazoLabel(i.prazo,i.hora,i.status)}</div>
+          <div><button class="v2-focus-more" onclick="${i.respM?`goTab('${i.respM}')`:`goTab('kanban')`}" title="Abrir">···</button></div>
+        </div>`;
+      }).join('')}`;
+  }
+  const foot=document.getElementById('v2FocusFoot');
+  if(foot){
+    const totalPen=filtrados.length;
+    const mostrando=Math.min(visiveis.length,totalPen);
+    foot.innerHTML=`<span>Mostrando ${mostrando} de ${totalPen} atividade${totalPen===1?'':'s'}</span><a onclick="goTab('kanban')">Abrir Kanban →</a>`;
+  }
+}
+
+// Helpers
+function formatPrazoLabel(prazo,hora,status){
+  const iso=normalizarPrazo(prazo);
+  if(!iso)return '<span style="color:var(--t3)">—</span>';
+  const atraso=computarAtraso(prazo,hora,status);
+  if(atraso)return 'Atrasado';
+  const hj=todayStr();
+  if(iso===hj)return 'Hoje'+(hora?`, ${hora}`:'');
+  const [y,m,d]=iso.split('-').map(Number);
+  const amanhaDt=new Date();amanhaDt.setDate(amanhaDt.getDate()+1);
+  const amanha=amanhaDt.toISOString().slice(0,10);
+  if(iso===amanha)return 'Amanhã'+(hora?`, ${hora}`:'');
+  return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}`+(hora?` ${hora}`:'');
+}
+function formatPrazoClass(prazo,hora,status){
+  const iso=normalizarPrazo(prazo);if(!iso)return '';
+  if(computarAtraso(prazo,hora,status))return 'late';
+  if(iso===todayStr())return 'today';
+  const amanhaDt=new Date();amanhaDt.setDate(amanhaDt.getDate()+1);
+  if(iso===amanhaDt.toISOString().slice(0,10))return 'tomorrow';
+  return '';
 }
 
 // ── MEMBER PAGES ──
@@ -955,10 +1463,6 @@ function buildMemPage(m){
         <div class="pleg-item"><span class="dot dg"></span>Baixa</div>
       </div>
     </div>
-  </div>
-  <div class="scard">
-    <div class="scard-head"><span class="scard-title">Objetivo do dia</span></div>
-    <div class="scard-body"><textarea class="fta" id="${m}_obj" placeholder="Qual é o objetivo principal de hoje?" oninput="saveMem('${m}')"></textarea></div>
   </div>
   <div class="scard">
     <div class="scard-head"><span class="scard-title">Prioridades (Top 3) + prazo</span></div>
@@ -1030,10 +1534,11 @@ function addAtiv(m,d){
       <div class="pa-mostra"></div>
     </td>
     <td><div class="pcell"><span class="dot ${pc(pv)}"></span><select class="ps" onchange="paintDot(this);saveMem('${m}')"><option${pv==='Alta'?' selected':''}>Alta</option><option${pv==='Média'?' selected':''}>Média</option><option${pv==='Baixa'?' selected':''}>Baixa</option></select></div></td>
-    <td><select class="ss" onchange="paintSt(this);saveMem('${m}')"><option${sv==='Pendente'?' selected':''}>Pendente</option><option${sv==='Em andamento'?' selected':''}>Em andamento</option><option${sv==='Concluído'?' selected':''}>Concluído</option></select></td>
+    <td><select class="ss" onchange="paintSt(this);saveMem('${m}');depAtualizarLinhaAtiv(this.closest('tr'));if(this.value==='Concluído'){const r=this.getBoundingClientRect();dispararConfete(r.left+r.width/2,r.top+r.height/2)}"><option${sv==='Pendente'?' selected':''}>Pendente</option><option${sv==='Em andamento'?' selected':''}>Em andamento</option><option${sv==='Concluído'?' selected':''}>Concluído</option></select></td>
     <td>
-      <input type="text" class="ativ-prazo" placeholder="dd/mm" value="${esc(d.prazo||'')}" oninput="saveMem('${m}');toggleHoraVis(this,this.parentElement.querySelector('.ativ-hora'))">
-      <input type="time" class="ativ-hora" value="${esc(d.hora||'')}" style="display:${prazoEhHoje(d.prazo)?'block':'none'}" oninput="saveMem('${m}')">
+      <input type="date" class="ativ-prazo" value="${esc(normalizarPrazo(d.prazo))}" oninput="saveMem('${m}');depAtualizarLinhaAtiv(this.closest('tr'))">
+      <span class="ipclock"><span class="ipclock-ico">🕐</span><input type="time" class="ativ-hora" value="${esc(d.hora||'')}" oninput="saveMem('${m}');depAtualizarLinhaAtiv(this.closest('tr'))"></span>
+      <div class="atraso-badge-wrap"></div>
     </td>
     <td><input type="text" class="ativ-obs" placeholder="Observação..." value="${esc(d.obs||'')}" oninput="saveMem('${m}')"></td>
   `;
@@ -1091,8 +1596,8 @@ function buildKanbanBoard(){
             <option>Baixa</option><option selected>Média</option><option>Alta</option>
           </select>
         </div>
-        <input type="text" class="kprazo" id="kaddprazo_${c}" placeholder="Prazo (dd/mm)" oninput="toggleHoraVis(this,document.getElementById('kaddhora_${c}'))">
-        <input type="time" class="khora" id="kaddhora_${c}">
+        <input type="date" class="kprazo" id="kaddprazo_${c}" title="Prazo">
+        <span class="ipclock"><span class="ipclock-ico">🕐</span><input type="time" class="khora khora-visible" id="kaddhora_${c}" title="Hora"></span>
         <input type="text" class="kobs" id="kaddobs_${c}" placeholder="Observação (opcional)">
         <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--t2);margin-top:2px;cursor:pointer">
           <input type="checkbox" id="kadddestaque_${c}" style="cursor:pointer"> ⭐ Atenção da liderança
@@ -1205,13 +1710,17 @@ function kSetComplex(id,val){
   renderKanban();
   kSaveDebounced();
 }
-function kMoveCard(id,novaColuna){
+function kMoveCard(id,novaColuna,ev){
   if(isLocked||!novaColuna)return;
   const card=cacheKanban.find(c=>c.id===id);
   if(!card)return;
+  const colunaAntes=card.coluna;
   card.coluna=novaColuna;
   renderKanban();
   kSaveDebounced();
+  if(novaColuna==='feito'&&colunaAntes!=='feito'){
+    dispararConfete(ev?ev.clientX:undefined,ev?ev.clientY:undefined);
+  }
 }
 function kSetWipLimit(coluna,val){
   if(isLocked)return;
@@ -1222,19 +1731,57 @@ function kSetWipLimit(coluna,val){
 }
 
 let kDragId=null;
+document.addEventListener('dragend',function(){
+  document.querySelectorAll('.kcard-dragging').forEach(el=>el.classList.remove('kcard-dragging'));
+  document.querySelectorAll('.kcol-body.dragover').forEach(el=>el.classList.remove('dragover'));
+});
 function kDragStart(ev,id){
   if(isLocked){ev.preventDefault();return;}
   kDragId=id;
   ev.dataTransfer.effectAllowed='move';
   ev.dataTransfer.setData('text/plain',id);
+  ev.target.classList.add('kcard-dragging');
 }
 function kDrop(ev,coluna){
   ev.preventDefault();
   ev.currentTarget.classList.remove('dragover');
+  document.querySelectorAll('.kcard-dragging').forEach(el=>el.classList.remove('kcard-dragging'));
   if(ev.dataTransfer.files&&ev.dataTransfer.files.length>0)return; // arquivo solto na coluna, não em um card específico: ignora
   const id=kDragId||ev.dataTransfer.getData('text/plain');
   if(isLocked||!id)return;
-  kMoveCard(id,coluna);
+  // Pseudo-card de atividade planejada: id no formato "plan:membro:ativId"
+  if(id.indexOf('plan:')===0){
+    // formato: plan:<membro>:id:<ativId>  OU  plan:<membro>:idx:<numero>
+    const rest=id.slice(5); // remove "plan:"
+    const colon1=rest.indexOf(':');
+    const m=rest.slice(0,colon1);
+    const refRaw=rest.slice(colon1+1); // "id:xxx" ou "idx:N"
+    const novoStatus=coluna==='feito'?'Concluído':coluna==='fazendo'?'Em andamento':coluna==='afazer'?'Pendente':null;
+    if(!novoStatus){toast('Só é possível arrastar atividades planejadas para A Fazer, Fazendo ou Feito');kDragId=null;return;}
+    const o=cacheMem[m];if(!o||!o.ativs){kDragId=null;return;}
+    let a=null;
+    if(refRaw.indexOf('id:')===0){
+      const ativId=refRaw.slice(3);
+      a=o.ativs.find(x=>x.id===ativId);
+    }else if(refRaw.indexOf('idx:')===0){
+      const idx=parseInt(refRaw.slice(4),10);
+      a=o.ativs[idx];
+    }
+    if(!a){kDragId=null;return;}
+    if(a.status===novoStatus){kDragId=null;return;}
+    a.status=novoStatus;
+    apiSaveMem(curDate,m,o).then(()=>{
+      setConn(DEMO_MODE?'demo':'online');
+      toast(`✓ "${a.atividade}" → ${novoStatus}`);
+      apiLog(curDate,m,novoStatus==='Concluído'?`✅ concluiu "${a.atividade}"`:novoStatus==='Em andamento'?`▶️ iniciou "${a.atividade}"`:`↩️ reabriu "${a.atividade}"`);
+      renderKanban();
+      if(document.getElementById('page-balancos')&&document.getElementById('page-balancos').classList.contains('on'))cTimelineCarregar();
+      if(novoStatus==='Concluído')dispararConfete(ev.clientX,ev.clientY);
+    }).catch(()=>{setConn('offline');toast('⚠️ Erro ao salvar');});
+    kDragId=null;
+    return;
+  }
+  kMoveCard(id,coluna,ev);
   kDragId=null;
 }
 
@@ -1331,14 +1878,38 @@ function buildKanbanChips(){
 function renderKanban(){
   const dl=document.getElementById('kanban_date_lbl');if(dl)dl.textContent=fmtPT(curDate);
   buildKanbanChips();
+  // Colhe atividades planejadas dos membros como pseudo-cards no Kanban.
+  // Não são salvas em cacheKanban — são renderizadas em cada re-render,
+  // usadas apenas pra visualização e pra permitir arrastar (que muda o status).
+  const planejadas=[];
+  MEMBROS.forEach(m=>{
+    const ativs=((cacheMem[m]||{}).ativs)||[];
+    ativs.forEach((a,idx)=>{
+      if(!a.atividade)return;
+      const colunaAlvo=a.status==='Concluído'?'feito':a.status==='Em andamento'?'fazendo':'afazer';
+      // Se a atividade tem id estável usa ele; senão usa o índice (dado antigo)
+      const ref=a.id?('id:'+a.id):('idx:'+idx);
+      planejadas.push({
+        __plan:true,__membro:m,__ref:ref,
+        id:'plan:'+m+':'+ref,
+        titulo:a.atividade,
+        responsavel:m,
+        complexidade:a.prioridade||'Média',
+        coluna:colunaAlvo,
+        prazo:a.prazo||'',hora:a.hora||''
+      });
+    });
+  });
   KCOLS.forEach(c=>{
     const body=document.getElementById('kbody_'+c);
     if(!body)return;
     let cardsColuna=cacheKanban.filter(card=>card.coluna===c);
+    let planejadasColuna=planejadas.filter(p=>p.coluna===c);
     let cards=cardsColuna;
-    if(kFiltroResp==='__sem__')cards=cards.filter(card=>!card.responsavel);
-    else if(kFiltroResp)cards=cards.filter(card=>card.responsavel===kFiltroResp);
-    if(kFiltroComplex)cards=cards.filter(card=>card.complexidade===kFiltroComplex);
+    let planFiltradas=planejadasColuna;
+    if(kFiltroResp==='__sem__'){cards=cards.filter(card=>!card.responsavel);planFiltradas=[];}
+    else if(kFiltroResp){cards=cards.filter(card=>card.responsavel===kFiltroResp);planFiltradas=planFiltradas.filter(p=>p.responsavel===kFiltroResp);}
+    if(kFiltroComplex){cards=cards.filter(card=>card.complexidade===kFiltroComplex);planFiltradas=planFiltradas.filter(p=>p.complexidade===kFiltroComplex);}
     cards=kSortCards(cards);
 
     const countEl=document.getElementById('kcount_'+c);
@@ -1356,17 +1927,20 @@ function renderKanban(){
       warnEl.textContent=excedeu?`⚠️ Limite de ${limite} excedido (${cardsColuna.length})`:'';
     }
 
-    body.innerHTML=cards.length?cards.map(card=>{
+    // Cards reais + pseudo-cards de atividades planejadas
+    const cardsHtml=cards.length?cards.map(card=>{
       const respColor=card.responsavel?MCOLOR[card.responsavel]:null;
       const cxv=card.complexidade||'Média';
-      const atrasado=estaAtrasado(card.prazo,card.hora,card.coluna);
+      const atraso=computarAtraso(card.prazo,card.hora,card.coluna);
+      const atrasoCls=atraso?(atraso.nivel==='muito-atrasado'?'muito-atrasado':'atrasado'):'';
+      const atrasoBadge=atraso?(atraso.nivel==='muito-atrasado'?`<div class="katraso-badge muito">🔴 MUITO ATRASADO — ${atraso.dias}d</div>`:`<div class="katraso-badge">⏰ ATRASADO — ${atraso.dias}d</div>`):'';
       return `
-      <div class="kcard ${card.destaque?'destaque':''} ${atrasado?'atrasado':''} ${depEstaBloqueado('k:'+card.id)?'dep-bloq':''}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${card.id}')"
+      <div class="kcard ${card.destaque?'destaque':''} ${atrasoCls} ${depEstaBloqueado('k:'+card.id)?'dep-bloq':''}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${card.id}')"
            ondragover="kCardDragOver(event)" ondragleave="this.classList.remove('dragover-file')" ondrop="kDropFile(event,'${card.id}')"
            style="border-left-color:${respColor||'var(--b2)'}">
         <button class="kstar ${card.destaque?'active':''}" onclick="kToggleDestaque('${card.id}')" title="Marcar atenção da liderança" style="${isLocked?'display:none':''}">⭐</button>
         <button class="kdel" onclick="kDelete('${card.id}')" title="Remover" style="${isLocked?'display:none':''}">×</button>
-        ${atrasado?'<div class="katraso-badge">⏰ ATRASADO</div>':''}
+        ${atrasoBadge}
         ${card.destaque?'<div class="kdestaque-badge">⚠️ ATENÇÃO DA LIDERANÇA</div>':''}
         ${depBloqBadgeHtml('k:'+card.id)}
         <div class="kcard-title">${esc(card.titulo)}</div>
@@ -1389,8 +1963,8 @@ function renderKanban(){
           <option value="">↕ Mover para...</option>
           ${KCOLS.filter(x=>x!==card.coluna).map(x=>`<option value="${x}">${KLABEL[x]}</option>`).join('')}
         </select>
-        <input type="text" class="kprazo" placeholder="Prazo (dd/mm)" value="${esc(card.prazo||'')}" onchange="kSetPrazo('${card.id}',this.value)" ${isLocked?'readonly':''}>
-        <input type="time" class="khora" style="display:${prazoEhHoje(card.prazo)?'block':'none'}" value="${esc(card.hora||'')}" onchange="kSetHora('${card.id}',this.value)" ${isLocked?'readonly':''}>
+        <input type="date" class="kprazo" value="${esc(normalizarPrazo(card.prazo))}" onchange="kSetPrazo('${card.id}',this.value)" ${isLocked?'readonly':''}>
+        <span class="ipclock ${isLocked?'readonly':''}"><span class="ipclock-ico">🕐</span><input type="time" class="khora khora-visible" value="${esc(card.hora||'')}" onchange="kSetHora('${card.id}',this.value)" ${isLocked?'readonly':''}></span>
         <input type="text" class="kobs" placeholder="Observação..." value="${esc(card.obs||'')}" onchange="kSetObs('${card.id}',this.value)" ${isLocked?'readonly':''}>
         <button class="kdep-btn" onclick="depAbrirCard('${card.id}')" title="Vincular a outra atividade (só faz depois que...)" ${isLocked?'style="display:none"':''}>🔗 Vínculo</button>
         <button class="kdep-btn pa-card-btn" onclick="paAbrirDeCard('${card.id}')" title="Abrir plano de ação para este card" ${isLocked?'style="display:none"':''}>📋 Plano de ação</button>
@@ -1406,7 +1980,31 @@ function renderKanban(){
           <input type="file" style="display:none" onchange="kUploadAnexoInput(event,'${card.id}')">
         </label>
       </div>`;
-    }).join(''):'<div class="kempty">Nenhum card aqui</div>';
+    }).join(''):'';
+    const planHtml=planFiltradas.map(p=>{
+      const respColor=MCOLOR[p.responsavel];
+      const atraso=computarAtraso(p.prazo,p.hora,p.coluna==='feito'?'feito':'');
+      const atrasoCls=atraso?(atraso.nivel==='muito-atrasado'?'muito-atrasado':'atrasado'):'';
+      const atrasoBadge=atraso?(atraso.nivel==='muito-atrasado'?'<div class="katraso-badge muito">🔴 ATRASADO</div>':'<div class="katraso-badge">⏰ ATRASADO</div>'):'';
+      return `
+      <div class="kcard kplan ${atrasoCls}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${p.id}')"
+           onclick="goTab('${p.responsavel}')" title="Do planejamento de ${MLABEL[p.responsavel]} — clique para editar na aba dele"
+           style="border-left-color:${respColor}">
+        <div class="kplan-badge">👤 Do planejamento de ${MLABEL[p.responsavel]}</div>
+        ${atrasoBadge}
+        <div class="kcard-title">${esc(p.titulo)}</div>
+        <div class="kcard-meta">
+          <div class="kresp-wrap">
+            <span class="kav" style="background:${respColor}">${MINIC[p.responsavel]}</span>
+            <span class="kplan-resp">${MLABEL[p.responsavel]}</span>
+          </div>
+          <span class="kcx ${kx(p.complexidade)} kplan-cx">${p.complexidade}</span>
+        </div>
+        ${p.prazo?`<div class="kplan-prazo">📅 ${esc(formatPrazoLabel(p.prazo,p.hora,p.coluna==='feito'?'Concluído':''))}</div>`:''}
+      </div>`;
+    }).join('');
+    const finalHtml=cardsHtml+planHtml;
+    body.innerHTML=finalHtml||'<div class="kempty">Nenhum card aqui</div>';
   });
   document.querySelectorAll('.karb').forEach(el=>el.classList.toggle('hid',isLocked));
   MEMBROS.forEach(m=>{refreshLinkedRows(m);atualizarBadgeCapacidade(m);});
@@ -1437,20 +2035,7 @@ function kColToStatus(c){return c==='feito'?'Concluído':c==='fazendo'?'Em andam
 
 // ── CARDS VENCIDOS ──
 function estaAtrasado(prazo,hora,coluna){
-  if(coluna==='feito')return false;
-  if(!prazo)return false;
-  const m=String(prazo).trim().match(/^(\d{1,2})\/(\d{1,2})$/);
-  if(!m)return false;
-  const dia=parseInt(m[1],10),mes=parseInt(m[2],10);
-  const agora=new Date();
-  const prazoDt=new Date(agora.getFullYear(),mes-1,dia);
-  if(hora){
-    const hm=String(hora).split(':').map(Number);
-    prazoDt.setHours(hm[0]||0,hm[1]||0,0,0);
-  }else{
-    prazoDt.setHours(23,59,59,999);
-  }
-  return prazoDt.getTime()<agora.getTime();
+  return !!computarAtraso(prazo,hora,coluna);
 }
 
 // ── INDICADOR DE CAPACIDADE ──
@@ -1539,7 +2124,7 @@ function saveMem(m){
   if(isLocked)return;clearTimeout(_mt[m]);setConn('saving');
   _mt[m]=setTimeout(async()=>{
     const o={};
-    ['obj','meta','imp','mel','t1','t1p','t1h','t2','t2p','t2h','t3','t3p','t3h'].forEach(f=>{const el=document.getElementById(m+'_'+f);if(el)o[f]=el.value});
+    ['meta','imp','mel','t1','t1p','t1h','t2','t2p','t2h','t3','t3p','t3h'].forEach(f=>{const el=document.getElementById(m+'_'+f);if(el)o[f]=el.value});
     const apoioCkEl=document.getElementById(m+'_apoioCk');
     o.apoioCk=apoioCkEl?apoioCkEl.checked:false;
     o.apoioTxt=document.getElementById(m+'_apoioTxt')?.value||'';
@@ -1571,7 +2156,7 @@ function loadMem(m){
   const o=cacheMem[m]||{};
   const sv=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
   const dl=document.getElementById(m+'_dlbl');if(dl)dl.textContent=fmtPT(curDate)+' — '+fmtTime();
-  ['obj','meta','imp','mel','t1','t1p','t2','t2p','t3','t3p'].forEach(f=>sv(m+'_'+f,o[f]));
+  ['meta','imp','mel','t1','t1p','t2','t2p','t3','t3p'].forEach(f=>sv(m+'_'+f,o[f]));
   const apoioCkEl=document.getElementById(m+'_apoioCk');
   if(apoioCkEl)apoioCkEl.checked=!!o.apoioCk;
   sv(m+'_apoioTxt',o.apoioTxt);
@@ -1957,6 +2542,24 @@ function depAtualizarLinhaAtiv(tr){
   if(mostra)mostra.innerHTML=depMostraHtml(deps);
   const paMostra=tr.querySelector('.pa-mostra');
   if(paMostra)paMostra.innerHTML=paBadgesHtml(ref);
+  // Marca a linha inteira com amarelo (atrasada) ou vermelho (mais de 1 semana) baseado
+  // no prazo × status atual, e desenha o badge "⏰ Atrasado Xd" junto do prazo.
+  const prazo=tr.querySelector('.ativ-prazo')?.value||'';
+  const hora=tr.querySelector('.ativ-hora')?.value||'';
+  const status=tr.querySelector('.ss')?.value||'Pendente';
+  const atraso=computarAtraso(prazo,hora,status);
+  tr.classList.toggle('ativ-atrasada',!!(atraso&&atraso.nivel==='atrasado'));
+  tr.classList.toggle('ativ-muito-atrasada',!!(atraso&&atraso.nivel==='muito-atrasado'));
+  const badgeWrap=tr.querySelector('.atraso-badge-wrap');
+  if(badgeWrap){
+    if(atraso){
+      const ico=atraso.nivel==='muito-atrasado'?'🔴':'⏰';
+      const cls=atraso.nivel==='muito-atrasado'?'atraso-badge muito':'atraso-badge';
+      badgeWrap.innerHTML=`<span class="${cls}">${ico} Atrasado ${atraso.dias}d</span>`;
+    }else{
+      badgeWrap.innerHTML='';
+    }
+  }
 }
 
 // ── Modal de escolha ──
@@ -2558,6 +3161,7 @@ function bRenderizar(r,dataIni,dataFim){
     </div>
   `;
   el.innerHTML=html;
+  requestAnimationFrame(animarContadores);
 }
 
 function bGraficoBacklog(backlogPorDia,dataIni,dataFim){
