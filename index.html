@@ -100,7 +100,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .v2-team-av{width:32px;height:32px;border-radius:50%;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .v2-team-mid{min-width:0}
 .v2-team-name{font-size:13.5px;color:var(--t);font-weight:500}
-.v2-team-bar{height:6px;background:#EEE;border-radius:99px;margin-top:5px;overflow:hidden}
+.v2-team-bar{height:6px;background:var(--s2);border-radius:99px;margin-top:5px;overflow:hidden}
 .v2-team-bar-fill{height:100%;border-radius:99px;transition:width .3s}
 .v2-team-count{font-size:12px;color:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .v2-team-foot{margin-top:14px;padding:11px 13px;background:var(--grb);border-radius:8px;font-size:12px;color:#1B5E20;display:flex;align-items:center;gap:6px}
@@ -265,7 +265,7 @@ textarea{resize:vertical}
 .fin[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
 .fta{width:100%;border:1px solid var(--b);border-radius:6px;padding:7px 9px;font-size:13px;color:var(--t);background:var(--s2);outline:none;min-height:50px;line-height:1.5;transition:border-color .12s}
 .fta:focus{border-color:var(--pu);background:var(--s)}
-.fta[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
+.fta[readonly]{background:var(--s2);color:var(--t3);pointer-events:none}
 
 .t3row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
 .t3num{font-size:12px;font-weight:700;color:var(--t3);flex-shrink:0;width:15px}
@@ -275,12 +275,22 @@ textarea{resize:vertical}
 
 .dt{width:100%;border-collapse:collapse;font-size:13px}
 .dt th{background:var(--s2);border:1px solid var(--b);padding:6px 8px;font-weight:600;font-size:11px;text-align:left;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
-.dt td{border:1px solid var(--b);padding:1px 3px;vertical-align:top}
-.dt td input,.dt td textarea,.dt td select{width:100%;border:none;outline:none;background:transparent;font-size:13px;color:var(--t);padding:5px;resize:none;min-height:28px;line-height:1.4;font-family:inherit}
-.dt td.lk{background:#FAFAF8}
+.dt td{border:1px solid var(--b);padding:1px 3px;vertical-align:top;background:var(--s2)}
+.dt td input,.dt td textarea,.dt td select{width:100%;border:none;outline:none;background:transparent;font-size:13px;color:var(--t);padding:5px;resize:none;min-height:28px;line-height:1.4;font-family:inherit;color-scheme:inherit}
+.dt td input::placeholder,.dt td textarea::placeholder{color:var(--t3)}
+/* Datepicker do navegador — força cores certas no tema escuro */
+:root[data-theme="dark"] .dt td input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(1.6);opacity:.75}
+:root[data-theme="dark"] .dt td input[type="date"]{color:var(--t)}
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit,
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit-fields-wrapper,
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit-text,
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit-day-field,
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit-month-field,
+:root[data-theme="dark"] input[type="date"].ativ-prazo::-webkit-datetime-edit-year-field{color:var(--t) !important;-webkit-text-fill-color:var(--t) !important;opacity:1 !important}
+.dt td.lk{background:var(--s2)}
 .dt td.lk input,.dt td.lk textarea,.dt td.lk select{pointer-events:none;color:var(--t3)}
-.dt tr:nth-child(odd) td{background:#FDFDFC}
-.dt tr:nth-child(odd) td.lk{background:#FAFAF8}
+.dt tr:nth-child(odd) td{background:var(--s)}
+.dt tr:nth-child(odd) td.lk{background:var(--s2)}
 select.ps,select.ss{border:none;background:transparent;font-size:13px;color:var(--t);width:100%;outline:none;cursor:pointer;padding:5px;font-family:inherit}
 select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 .sc{color:var(--gr)!important;font-weight:600}.sp{color:var(--re)!important;font-weight:600}.sa{color:var(--bl)!important;font-weight:600}
@@ -341,7 +351,7 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 .kcol-body.mode-compacto .kplan-badge{font-size:8.5px;padding:1px 5px}
 
 /* Modo POR PESSOA: agrupamento por responsável */
-.kperson-group{background:rgba(255,255,255,0.45);border:1px solid rgba(0,0,0,0.04);border-radius:8px;padding:6px;margin-bottom:8px}
+.kperson-group{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:6px;margin-bottom:8px}
 .kperson-head{display:flex;align-items:center;gap:6px;padding:4px 4px 8px;cursor:pointer;user-select:none;font-size:12px}
 .kperson-head:hover{color:var(--pu)}
 .kperson-head .kav{width:22px;height:22px;font-size:9.5px;flex-shrink:0}
@@ -387,6 +397,10 @@ tr.ativ-muito-atrasada > td{background:var(--reb)!important}
 tr.ativ-muito-atrasada > td:first-child{box-shadow:inset 4px 0 0 var(--re)}
 tr.ativ-atrasada .ativ-nome,tr.ativ-muito-atrasada .ativ-nome,
 tr.ativ-atrasada .ativ-obs,tr.ativ-muito-atrasada .ativ-obs{background:rgba(255,255,255,0.55)}
+:root[data-theme="dark"] tr.ativ-atrasada .ativ-nome,
+:root[data-theme="dark"] tr.ativ-muito-atrasada .ativ-nome,
+:root[data-theme="dark"] tr.ativ-atrasada .ativ-obs,
+:root[data-theme="dark"] tr.ativ-muito-atrasada .ativ-obs{background:rgba(255,255,255,0.06)}
 tr.ativ-muito-atrasada .ativ-nome{color:var(--t)}
 .atraso-badge-wrap{margin-top:4px}
 .atraso-badge{display:inline-block;background:var(--ye);color:#4a3800;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.02em}
@@ -459,7 +473,7 @@ tr.ativ-muito-atrasada .ativ-nome{color:var(--t)}
 .ipclock.ipclock-empty .ipclock-fake{display:block}
 /* Nas linhas atrasadas mantém consistência visual */
 tr.ativ-atrasada .ipclock,tr.ativ-muito-atrasada .ipclock,
-.kcard.atrasado .ipclock,.kcard.muito-atrasado .ipclock{background:rgba(255,255,255,0.65);border-color:rgba(0,0,0,0.08)}
+.kcard.atrasado .ipclock,.kcard.muito-atrasado .ipclock{background:var(--s);border-color:var(--b)}
 
 .kfilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .kfilters select{border:1px solid var(--b);border-radius:6px;padding:6px 9px;font-size:12.5px;color:var(--t2);background:var(--s);outline:none;cursor:pointer}
