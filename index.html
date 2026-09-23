@@ -7,9 +7,20 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23FBBF3E'/><stop offset='100%25' stop-color='%23E5484D'/></linearGradient></defs><rect x='1' y='1' width='26' height='26' rx='7' fill='url(%23g)'/><rect x='6.5' y='16' width='3' height='6.5' rx='1' fill='white' opacity='0.95'/><rect x='11.5' y='12' width='3' height='10.5' rx='1' fill='white' opacity='0.95'/><rect x='16.5' y='8' width='3' height='14.5' rx='1' fill='white' opacity='0.95'/><path d='M6 7.5 L9 10.5 L14.5 5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Aplica tema o mais cedo possível (evita flash de tela clara ao carregar em modo escuro)
+(function(){
+  try{
+    var saved=localStorage.getItem('cot_theme');
+    if(saved==='dark'||saved==='light')document.documentElement.setAttribute('data-theme',saved);
+    // Se não tem preferência salva, deixa o @media prefers-color-scheme decidir
+  }catch(e){}
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
+  color-scheme:light;
   --bg:#F3F5F9; --s:#fff; --s2:#F2F0EC; --b:#E8E5DF; --b2:#D4D0C8;
   --t:#1A1916; --t2:#6B6760; --t3:#9E9A94;
   --pu:#7030A0; --pul:#EDE3F5; --pum:#B48FD4;
@@ -21,6 +32,34 @@
   --shm:0 4px 16px rgba(0,0,0,.09);
   --r:8px;
   --r2:14px;
+}
+/* ── DARK MODE ── */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1419; --s:#1A1F26; --s2:#242A32; --b:#2E3540; --b2:#3D4550;
+  --t:#E8EAED; --t2:#B8BEC7; --t3:#8991A0;
+  --pu:#B48FD4; --pul:#3D2D5C; --pum:#9B7EC8;
+  --re:#F16C6C; --reb:#4A2020;
+  --ye:#F5BA55; --yeb:#4A3820;
+  --gr:#6BC373; --grb:#1F3D24;
+  --bl:#5B9BE8; --blb:#1A3050;
+  --sh:0 1px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.22);
+  --shm:0 4px 16px rgba(0,0,0,.4);
+}
+/* Prefer sistema quando o usuário nunca escolheu (sem data-theme setado) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F1419; --s:#1A1F26; --s2:#242A32; --b:#2E3540; --b2:#3D4550;
+    --t:#E8EAED; --t2:#B8BEC7; --t3:#8991A0;
+    --pu:#B48FD4; --pul:#3D2D5C; --pum:#9B7EC8;
+    --re:#F16C6C; --reb:#4A2020;
+    --ye:#F5BA55; --yeb:#4A3820;
+    --gr:#6BC373; --grb:#1F3D24;
+    --bl:#5B9BE8; --blb:#1A3050;
+    --sh:0 1px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.22);
+    --shm:0 4px 16px rgba(0,0,0,.4);
+  }
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px;line-height:1.5}
@@ -67,6 +106,12 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .v2-team-foot{margin-top:14px;padding:11px 13px;background:var(--grb);border-radius:8px;font-size:12px;color:#1B5E20;display:flex;align-items:center;gap:6px}
 .v2-team-foot.warn{background:var(--yeb);color:#8a5b00}
 .v2-team-foot.danger{background:var(--reb);color:#B91C1C}
+.v2-team-foot.warn{background:var(--yeb);color:#8a5b00}
+.v2-team-foot-apoio{margin-bottom:8px}
+.v2-team-foot+.v2-team-foot,.v2-team-foot-apoio+.v2-team-foot{margin-top:0}
+.v2-apoio-badge{display:inline-block;font-size:10px;font-weight:700;color:white;background:var(--re);padding:1px 7px;border-radius:20px;margin-left:6px;letter-spacing:.02em;vertical-align:middle;line-height:1.5;animation:v2ApoioPulse 2s ease-in-out infinite}
+@keyframes v2ApoioPulse{0%,100%{box-shadow:0 0 0 0 rgba(226,75,74,0.5)}50%{box-shadow:0 0 0 5px rgba(226,75,74,0)}}
+.v2-team-row.apoio-row{background:linear-gradient(90deg,rgba(226,75,74,0.05),transparent 60%);border-radius:6px;padding-left:4px;padding-right:4px;margin-left:-4px;margin-right:-4px}
 .v2-team-foot-sub{color:var(--t3);font-size:11px;display:block;margin-top:2px;font-weight:400}
 .v2-team-foot strong{font-weight:600}
 
@@ -97,12 +142,12 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 
 /* ── Pseudo-cards do PLANEJAMENTO integrados no Kanban ── */
 .kcard.kplan{
-  background:linear-gradient(180deg,#FBFAFF,#F5F2FA);
+  background:linear-gradient(180deg,var(--s),var(--s2));
   border:1px dashed var(--pum);
   border-left:3px solid var(--pu);
   cursor:grab;position:relative;
 }
-.kcard.kplan:hover{border-color:var(--pu);background:#F8F5FC}
+.kcard.kplan:hover{border-color:var(--pu);background:var(--pul)}
 .kcard.kplan:active{cursor:grabbing}
 .kplan-badge{
   font-size:9.5px;font-weight:700;color:var(--pu);
@@ -140,6 +185,9 @@ textarea{resize:vertical}
 .dpick{height:26px;padding:0 10px;border-radius:6px;border:none;background:transparent;font-size:12px;font-weight:500;color:var(--t);cursor:pointer;outline:none}
 .tbtn{height:30px;padding:0 12px;border-radius:8px;background:var(--s);border:1px solid var(--b);font-size:12px;font-weight:500;color:var(--t2);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .12s}
 .tbtn:hover{background:var(--pul);color:var(--pu);border-color:var(--pum)}
+.theme-toggle{width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.theme-toggle span{display:inline-block;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.theme-toggle:active span{transform:rotate(180deg) scale(.85)}
 
 .tabs{background:var(--s);border-bottom:1px solid var(--b);display:flex;overflow-x:auto;padding:0 24px;gap:2px}
 .tabs::-webkit-scrollbar{height:0}
@@ -150,7 +198,7 @@ textarea{resize:vertical}
 .tab.on{color:var(--pu);border-bottom-color:var(--pu);font-weight:600}
 
 .dbanner{display:none;align-items:center;gap:8px;justify-content:center;background:var(--pul);border-bottom:1px solid var(--pum);color:var(--pu);font-size:12.5px;font-weight:500;padding:8px 16px;text-align:center}
-.dbanner code{background:white;padding:1px 6px;border-radius:4px;font-size:11.5px}
+.dbanner code{background:var(--s);padding:1px 6px;border-radius:4px;font-size:11.5px}
 
 .page{display:none}.page.on{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 24px 40px}
@@ -213,10 +261,10 @@ textarea{resize:vertical}
 
 .flbl{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
 .fin{width:100%;border:1px solid var(--b);border-radius:6px;padding:7px 9px;font-size:13px;color:var(--t);background:var(--s2);outline:none;transition:border-color .12s}
-.fin:focus{border-color:var(--pu);background:white}
+.fin:focus{border-color:var(--pu);background:var(--s)}
 .fin[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
 .fta{width:100%;border:1px solid var(--b);border-radius:6px;padding:7px 9px;font-size:13px;color:var(--t);background:var(--s2);outline:none;min-height:50px;line-height:1.5;transition:border-color .12s}
-.fta:focus{border-color:var(--pu);background:white}
+.fta:focus{border-color:var(--pu);background:var(--s)}
 .fta[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
 
 .t3row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
@@ -266,7 +314,43 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 @media(max-width:1300px){.kboard{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:800px){.kboard{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.kboard{grid-template-columns:1fr}}
-.kcol{background:var(--s2);border:1px solid var(--b);border-radius:10px;display:flex;flex-direction:column;min-height:180px}
+.kcol{background:var(--s2);border:1px solid var(--b);border-radius:10px;display:flex;flex-direction:column;min-height:180px;max-height:calc(100vh - 260px)}
+.kcol-body{overflow-y:auto;overflow-x:hidden}
+.kcol-body::-webkit-scrollbar{width:8px}
+.kcol-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:4px}
+.kcol-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,0.22)}
+
+/* ── Seletor de layout do Kanban ── */
+.klayout-toggle{display:inline-flex;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:2px;gap:2px;margin-left:auto}
+.klayout-btn{border:none;background:transparent;color:var(--t2);font-size:12px;font-weight:500;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .12s;white-space:nowrap}
+.klayout-btn:hover{color:var(--t)}
+.klayout-btn.on{background:var(--s);color:var(--pu);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600}
+
+/* Modo COMPACTO: cards menores, 2 por linha quando cabe */
+.kcol-body.mode-compacto{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:1400px){.kcol-body.mode-compacto{grid-template-columns:1fr 1fr}}
+.kcol-body.mode-compacto .kcard{padding:8px 10px;font-size:11.5px}
+.kcol-body.mode-compacto .kcard-title{font-size:12px;margin-bottom:4px;line-height:1.25;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.kcol-body.mode-compacto .kcard-meta{margin-bottom:4px}
+.kcol-body.mode-compacto .kmove,.kcol-body.mode-compacto .kprazo,.kcol-body.mode-compacto .ipclock,.kcol-body.mode-compacto .kobs,.kcol-body.mode-compacto .kdep-btn,.kcol-body.mode-compacto .kanexo-add,.kcol-body.mode-compacto .pa-mostra-inner,.kcol-body.mode-compacto .dep-mostra-inner{display:none}
+.kcol-body.mode-compacto .kav{width:20px;height:20px;font-size:9px}
+.kcol-body.mode-compacto .kresp{font-size:10.5px;padding:1px 4px}
+.kcol-body.mode-compacto .kcx{font-size:10px;padding:1px 6px}
+.kcol-body.mode-compacto .katraso-badge,.kcol-body.mode-compacto .kdestaque-badge,.kcol-body.mode-compacto .dep-bloq-badge{font-size:8.5px;padding:1px 5px;margin-bottom:3px}
+.kcol-body.mode-compacto .kplan-prazo{font-size:10px;margin-top:3px}
+.kcol-body.mode-compacto .kplan-badge{font-size:8.5px;padding:1px 5px}
+
+/* Modo POR PESSOA: agrupamento por responsável */
+.kperson-group{background:rgba(255,255,255,0.45);border:1px solid rgba(0,0,0,0.04);border-radius:8px;padding:6px;margin-bottom:8px}
+.kperson-head{display:flex;align-items:center;gap:6px;padding:4px 4px 8px;cursor:pointer;user-select:none;font-size:12px}
+.kperson-head:hover{color:var(--pu)}
+.kperson-head .kav{width:22px;height:22px;font-size:9.5px;flex-shrink:0}
+.kperson-name{font-weight:600;color:var(--t);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kperson-count{background:var(--s2);color:var(--t2);font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:20px}
+.kperson-toggle{color:var(--t3);font-size:10px;transition:transform .15s}
+.kperson-group.collapsed .kperson-toggle{transform:rotate(-90deg)}
+.kperson-group.collapsed .kperson-cards{display:none}
+.kperson-cards{display:flex;flex-direction:column;gap:6px}
 .kcol-head{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;font-size:13px;font-weight:600;color:var(--t);border-bottom:1px solid var(--b)}
 .kcol-count{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:1px 8px;font-size:11px;color:var(--t2);font-weight:600}
 .kcol-body{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:50px;flex:1;transition:background .12s}
@@ -291,15 +375,15 @@ select.ps.lk,select.ss.lk{pointer-events:none;color:var(--t3)}
 .kcol-count.over{background:var(--reb)!important;color:var(--re)!important;border-color:#f8c0c0!important}
 .kwip-warning{background:var(--reb);color:var(--re);font-size:10.5px;font-weight:600;padding:4px 10px;text-align:center}
 
-.kcard.atrasado{background:#FFF7E0;box-shadow:0 0 0 1.5px var(--ye),var(--sh)}
-.kcard.muito-atrasado{background:#FDECEA;box-shadow:0 0 0 2px var(--re),var(--sh)}
+.kcard.atrasado{background:var(--yeb);box-shadow:0 0 0 1.5px var(--ye),var(--sh)}
+.kcard.muito-atrasado{background:var(--reb);box-shadow:0 0 0 2px var(--re),var(--sh)}
 .katraso-badge{background:var(--ye);color:#4a3800;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:.02em}
 .katraso-badge.muito{background:var(--re);color:white}
 
 /* atraso nas atividades individuais — pinta a linha INTEIRA */
-tr.ativ-atrasada > td{background:#FFF3D6!important}
+tr.ativ-atrasada > td{background:var(--yeb)!important}
 tr.ativ-atrasada > td:first-child{box-shadow:inset 4px 0 0 var(--ye)}
-tr.ativ-muito-atrasada > td{background:#FDE0DD!important}
+tr.ativ-muito-atrasada > td{background:var(--reb)!important}
 tr.ativ-muito-atrasada > td:first-child{box-shadow:inset 4px 0 0 var(--re)}
 tr.ativ-atrasada .ativ-nome,tr.ativ-muito-atrasada .ativ-nome,
 tr.ativ-atrasada .ativ-obs,tr.ativ-muito-atrasada .ativ-obs{background:rgba(255,255,255,0.55)}
@@ -391,6 +475,16 @@ tr.ativ-atrasada .ipclock,tr.ativ-muito-atrasada .ipclock,
 .apoio-badge{background:var(--re);color:white;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px}
 .apoio-check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t);margin-bottom:9px;cursor:pointer;font-weight:500}
 .apoio-check input{cursor:pointer;width:15px;height:15px}
+.apoio-check{margin-bottom:0}
+.apoio-txt-wrap{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .22s ease,margin-top .28s ease;margin-top:0}
+.apoio-txt-wrap.on{max-height:220px;opacity:1;margin-top:10px}
+.apoio-txt-wrap textarea{width:100%}
+.opt-check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t);cursor:pointer;font-weight:500;margin-bottom:0;user-select:none}
+.opt-check input{cursor:pointer;width:15px;height:15px}
+.opt-check:hover{color:var(--pu)}
+.opt-txt-wrap{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .22s ease,margin-top .28s ease;margin-top:0}
+.opt-txt-wrap.on{max-height:260px;opacity:1;margin-top:10px}
+.opt-txt-wrap textarea{width:100%}
 
 /* ── BALANÇOS ── */
 .bperiod{display:flex;background:var(--s2);border:1px solid var(--b);border-radius:9px;padding:3px;gap:3px;margin-bottom:20px;max-width:520px}
@@ -496,12 +590,12 @@ tr.ativ-atrasada .ipclock,tr.ativ-muito-atrasada .ipclock,
 .dep-bloq-badge{display:inline-block;background:var(--yeb);color:#8a6300;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:3px;margin-bottom:6px}
 tr.dep-bloq{background:linear-gradient(90deg,rgba(245,192,77,0.09) 0,rgba(245,192,77,0.09) 3px,transparent 3px)!important;box-shadow:inset 3px 0 0 var(--ye)}
 tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
-.kcard.dep-bloq{box-shadow:0 0 0 2px var(--ye) inset,0 1px 3px rgba(0,0,0,0.06);background:linear-gradient(180deg,rgba(245,192,77,0.06),white)}
+.kcard.dep-bloq{box-shadow:0 0 0 2px var(--ye) inset,0 1px 3px rgba(0,0,0,0.06);background:linear-gradient(180deg,rgba(245,192,77,0.06),var(--s))}
 
 /* Modal */
 .dep-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:20px}
 .dep-modal-backdrop.on{display:flex}
-.dep-modal{background:white;border-radius:10px;width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.dep-modal{background:var(--s);border-radius:10px;width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
 .dep-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--b);font-size:15px;font-weight:600;color:var(--t)}
 .dep-modal-x{background:none;border:none;font-size:24px;cursor:pointer;color:var(--t3);width:32px;height:32px;border-radius:50%}
 .dep-modal-x:hover{background:var(--s2);color:var(--t)}
@@ -540,7 +634,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .pa-btn-primary{background:var(--pu);color:white;border:none;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
 .pa-btn-primary:hover{filter:brightness(0.92)}
 
-.pa-card{background:white;border:1px solid var(--b);border-radius:8px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.pa-card{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
 .pa-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .pa-status{font-size:11px;font-weight:700;color:white;padding:3px 10px;border-radius:20px}
 .pa-data{font-size:11.5px;color:var(--t3);margin-right:auto}
@@ -550,7 +644,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .pa-card-origem{font-size:11px;color:var(--t3);font-style:italic;margin-bottom:8px}
 .pa-card-linha{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
 .pa-card-info{background:var(--s2);padding:3px 9px;border-radius:12px}
-.pa-vazio{padding:40px;text-align:center;color:var(--t3);font-size:13px;font-style:italic;background:white;border:1px dashed var(--b);border-radius:8px}
+.pa-vazio{padding:40px;text-align:center;color:var(--t3);font-size:13px;font-style:italic;background:var(--s);border:1px dashed var(--b);border-radius:8px}
 
 /* Alerta na Visão Geral */
 .pa-alerta{background:linear-gradient(90deg,var(--yeb),white);border:1px solid var(--ye);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -597,6 +691,30 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .kobs{width:100%;border:1px solid var(--b);border-radius:5px;padding:4px 6px;font-size:11.5px;color:var(--t2);background:var(--s2);outline:none;margin-top:6px}
 .kobs:focus{border-color:var(--pu)}
 .kobs[readonly]{background:#FAFAF8;color:var(--t3);pointer-events:none}
+
+/* ── SUBTAREFAS ── */
+.ksubt-badge{display:inline-block;background:var(--grb);color:var(--gr);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:6px;letter-spacing:.02em}
+.ksubt-badge.done{background:var(--gr);color:white;animation:ksubtBadgeDone .5s ease}
+@keyframes ksubtBadgeDone{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ksubt-wrap{margin-top:8px;background:var(--s2);border:1px solid var(--b);border-radius:6px;overflow:hidden}
+.ksubt-head{display:flex;align-items:center;gap:6px;padding:6px 10px;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--t2);user-select:none;background:var(--s2)}
+.ksubt-head:hover{color:var(--pu)}
+.ksubt-caret{display:inline-block;transition:transform .18s;font-size:10px}
+.ksubt-wrap:not(.collapsed) .ksubt-caret{transform:rotate(90deg)}
+.ksubt-wrap.collapsed .ksubt-body{display:none}
+.ksubt-body{padding:6px 8px 8px}
+.ksubt-item{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;font-size:12.5px;color:var(--t);position:relative}
+.ksubt-item:hover{background:var(--s)}
+.ksubt-item input[type=checkbox]{cursor:pointer;width:15px;height:15px;flex-shrink:0;accent-color:var(--pu)}
+.ksubt-texto{flex:1;line-height:1.35;word-break:break-word}
+.ksubt-item.feito .ksubt-texto{text-decoration:line-through;color:var(--t3)}
+.ksubt-del{background:none;border:none;color:var(--t3);cursor:pointer;font-size:15px;line-height:1;padding:0 4px;border-radius:4px;opacity:0;transition:opacity .12s}
+.ksubt-item:hover .ksubt-del{opacity:1}
+.ksubt-del:hover{color:var(--re);background:var(--reb)}
+.ksubt-add{margin-top:4px}
+.ksubt-input{width:100%;border:1px dashed var(--b);border-radius:5px;padding:6px 8px;font-size:12px;background:transparent;color:var(--t);outline:none}
+.ksubt-input:focus{border-color:var(--pu);border-style:solid;background:var(--s)}
+.ksubt-input::placeholder{color:var(--t3)}
 
 .kanexos{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .kanexo-item{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--b);border-radius:5px;padding:4px 7px;font-size:11px}
@@ -671,6 +789,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
       <button class="dnav-btn" onclick="navDay(1)">›</button>
       <button class="dnav-btn dnav-today" onclick="navToday()" title="Voltar para hoje">Hoje</button>
     </div>
+    <button class="tbtn theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema"><span id="themeIco">🌙</span></button>
     <button class="tbtn" onclick="exportarBackup()">⬇ Backup</button>
     <button class="tbtn" onclick="openHist()">📋 Histórico</button>
   </div>
@@ -777,6 +896,11 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
       <option>Alta</option><option>Média</option><option>Baixa</option>
     </select>
     <button class="kbtn-ghost" onclick="kLimparFiltros()">Limpar filtros</button>
+    <div class="klayout-toggle" role="group" aria-label="Layout do quadro">
+      <button class="klayout-btn on" data-layout="lista" onclick="kSetLayout('lista')" title="Uma coluna por status">☰ Lista</button>
+      <button class="klayout-btn" data-layout="compacto" onclick="kSetLayout('compacto')" title="Cards menores, mais no mesmo espaço">⊞ Compacto</button>
+      <button class="klayout-btn" data-layout="pessoa" onclick="kSetLayout('pessoa')" title="Agrupar cards por responsável dentro de cada status">👥 Por pessoa</button>
+    </div>
   </div>
   <div class="sec-lbl">QUADRO KANBAN — <span id="kanban_date_lbl"></span></div>
   <div class="kboard" id="kanbanBoard"></div>
@@ -882,6 +1006,7 @@ function seedDemoData(){
   document.getElementById('datePicker').value=curDate;
   buildAllMemPages();
   buildKanbanBoard();
+  setTimeout(()=>{document.querySelectorAll(".klayout-btn").forEach(b=>b.classList.toggle("on",b.dataset.layout===kLayout));},0);
   apiGetWipLimits().then(l=>{cacheWipLimits=l||{};renderKanban();}).catch(()=>{});
   apiGetCargaConfig().then(c=>{cacheCargaConfig=c||{};MEMBROS.forEach(m=>atualizarBadgeCapacidade(m));}).catch(()=>{});
   apiGetPaThresholds().then(t=>{cacheThresholds=t;}).catch(()=>{});
@@ -946,6 +1071,67 @@ function computarAtraso(prazo,hora,situacao){
   const dias=Math.round((inicioHoje.getTime()-inicioPrazo.getTime())/(1000*60*60*24));
   const diasReais=Math.max(1,dias); // se venceu hoje mais cedo, mostra "1d" em vez de "0d"
   return{nivel:diasReais>=7?'muito-atrasado':'atrasado',dias:diasReais};
+}
+function getEffectiveTheme(){
+  const saved=document.documentElement.getAttribute('data-theme');
+  if(saved==='dark'||saved==='light')return saved;
+  return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+function applyTheme(t){
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{
+    if(t==='dark'||t==='light')localStorage.setItem('cot_theme',t);
+    else localStorage.removeItem('cot_theme');
+  }catch(e){}
+  const ico=document.getElementById('themeIco');
+  if(ico)ico.textContent=getEffectiveTheme()==='dark'?'☀️':'🌙';
+}
+function toggleTheme(){
+  applyTheme(getEffectiveTheme()==='dark'?'light':'dark');
+}
+// Se o usuário muda o tema do sistema em tempo real e ele não escolheu manualmente, respeita a mudança
+if(window.matchMedia){
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){
+    const saved=(function(){try{return localStorage.getItem('cot_theme')}catch(e){return null}})();
+    if(!saved){
+      const ico=document.getElementById('themeIco');
+      if(ico)ico.textContent=getEffectiveTheme()==='dark'?'☀️':'🌙';
+    }
+  });
+}
+// Inicializa o ícone assim que o botão existir
+document.addEventListener('DOMContentLoaded',function(){
+  const ico=document.getElementById('themeIco');
+  if(ico)ico.textContent=getEffectiveTheme()==='dark'?'☀️':'🌙';
+});
+
+function toggleCampoOpt(m,campo){
+  // campo é 'meta' | 'imp' | 'mel'
+  const ck=document.getElementById(m+'_'+campo+'Ck');
+  const wrap=document.getElementById(m+'_'+campo+'Wrap');
+  if(!ck||!wrap)return;
+  const marcado=ck.checked;
+  wrap.classList.toggle('on',marcado);
+  if(marcado){
+    setTimeout(()=>{const ta=document.getElementById(m+'_'+campo);if(ta)ta.focus();},280);
+    saveMem(m);
+  }else{
+    // Ao desmarcar, limpa o texto e salva pra não continuar aparecendo o alerta na visão geral
+    const ta=document.getElementById(m+'_'+campo);
+    if(ta&&ta.value){ta.value='';saveMem(m);}
+  }
+}
+function toggleApoioTxt(m){
+  const ck=document.getElementById(m+'_apoioCk');
+  const wrap=document.getElementById(m+'_apoioTxtWrap');
+  if(!ck||!wrap)return;
+  const marcado=ck.checked;
+  wrap.classList.toggle('on',marcado);
+  if(marcado){
+    // Foca o campo pra pessoa começar a digitar direto — mas espera a animação terminar
+    setTimeout(()=>{const ta=document.getElementById(m+'_apoioTxt');if(ta)ta.focus();},280);
+  }
 }
 function toggleHoraVis(prazoEl,horaEl){
   // Mantido pra retrocompatibilidade com formulários antigos (Prioridades Top 3),
@@ -1223,7 +1409,22 @@ function goTab(t){
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.id==='page-'+t));
   if(t==='balancos'){bCarregar();cCarregar();cTimelineCarregar();}
   if(t==='planos')paCarregar();
-  if(t==='visao')paChecarAlertas();
+  if(t==='visao'){
+    // Sempre que volta pra Visão Geral, recalcula tudo com o cacheMem/cacheKanban atuais.
+    // Também busca dados frescos do banco se passou tempo, pra pegar mudanças que outras pessoas
+    // do time fizeram enquanto o Victor estava em outra aba.
+    buildGrid();
+    paChecarAlertas();
+    // Fetch em background pra pegar mudanças recentes de outras pessoas
+    if(!DEMO_MODE&&typeof sb!=='undefined'&&sb){
+      Promise.all([apiGetDay(curDate),apiGetAllMem(curDate),apiGetKanbanRow(curDate)]).then(([day,mems,krow])=>{
+        cacheDay=day;cacheMem=mems;cacheKanban=krow.cards||[];cacheKanbanMeta={transferido:!!krow.transferido};
+        _kanbanBaseline=JSON.parse(JSON.stringify(cacheKanban));
+        MEMBROS.forEach(m=>loadMem(m));
+        buildGrid();
+      }).catch(()=>{});
+    }
+  }
   if(MEMBROS.includes(t))marcarVisto(t);
 }
 
@@ -1327,17 +1528,21 @@ function renderV2Team(){
   const el=document.getElementById('v2Team');if(!el)return;
   // Barra por pessoa: % de atividades concluídas / total das dela hoje (planejadas + kanban)
   let sobrecarregados=[];
+  let precisamApoio=[];
   el.innerHTML=MEMBROS.map(m=>{
-    const ativs=[...(((cacheMem[m]||{}).ativs)||[]),...getKanbanAtivsFor(m)].filter(a=>a.atividade);
+    const o=cacheMem[m]||{};
+    const ativs=[...((o.ativs)||[]),...getKanbanAtivsFor(m)].filter(a=>a.atividade);
     const total=ativs.length;
     const conc=ativs.filter(a=>a.status==='Concluído').length;
     const pct=total?Math.round(conc/total*100):0;
     const cap=nivelCapacidade(calcularCarga(m),cacheCargaConfig[m]);
     if(cap.status==='sobrecarga')sobrecarregados.push(MLABEL[m]);
-    return`<div class="v2-team-row" onclick="goTab('${m}')">
+    const apoio=!!o.apoioCk;
+    if(apoio)precisamApoio.push({nome:MLABEL[m],texto:o.apoioTxt||''});
+    return`<div class="v2-team-row ${apoio?'apoio-row':''}" onclick="goTab('${m}')">
       <div class="v2-team-av" style="background:${MCOLOR[m]}">${MINIC[m]}</div>
       <div class="v2-team-mid">
-        <div class="v2-team-name">${MLABEL[m]}</div>
+        <div class="v2-team-name">${MLABEL[m]}${apoio?' <span class="v2-apoio-badge" title="${esc(o.apoioTxt||"Precisa de apoio")}">🆘 Precisa de apoio</span>':''}</div>
         <div class="v2-team-bar"><div class="v2-team-bar-fill" style="width:${pct}%;background:${MCOLOR[m]}"></div></div>
       </div>
       <div class="v2-team-count">${conc}/${total} atividade${total===1?'':'s'}</div>
@@ -1345,13 +1550,18 @@ function renderV2Team(){
   }).join('');
   const foot=document.getElementById('v2TeamFoot');
   if(!foot)return;
-  if(sobrecarregados.length===0){
-    foot.className='v2-team-foot';
-    foot.innerHTML=`✅ <span><strong>Capacidade saudável</strong><span class="v2-team-foot-sub">Ninguém do time está sobrecarregado</span></span>`;
-  }else{
-    foot.className='v2-team-foot danger';
-    foot.innerHTML=`🚨 <span><strong>${sobrecarregados.length===1?'1 pessoa sobrecarregada':`${sobrecarregados.length} pessoas sobrecarregadas`}</strong><span class="v2-team-foot-sub">${sobrecarregados.join(', ')}</span></span>`;
+  let html='';
+  if(precisamApoio.length>0){
+    const nomes=precisamApoio.map(p=>p.nome).join(', ');
+    html+=`<div class="v2-team-foot warn v2-team-foot-apoio">🆘 <span><strong>${precisamApoio.length===1?'1 pessoa precisa de apoio':`${precisamApoio.length} pessoas precisam de apoio`}</strong><span class="v2-team-foot-sub">${nomes}</span></span></div>`;
   }
+  if(sobrecarregados.length===0){
+    html+=`<div class="v2-team-foot">✅ <span><strong>Capacidade saudável</strong><span class="v2-team-foot-sub">Ninguém do time está sobrecarregado</span></span></div>`;
+  }else{
+    html+=`<div class="v2-team-foot danger">🚨 <span><strong>${sobrecarregados.length===1?'1 pessoa sobrecarregada':`${sobrecarregados.length} pessoas sobrecarregadas`}</strong><span class="v2-team-foot-sub">${sobrecarregados.join(', ')}</span></span></div>`;
+  }
+  foot.className='';
+  foot.innerHTML=html;
 }
 
 let v2FocusLimit=6;
@@ -1486,26 +1696,49 @@ function buildMemPage(m){
   </div>
   <div class="scard">
     <div class="scard-head"><span class="scard-title">Meta do dia</span></div>
-    <div class="scard-body"><textarea class="fta" id="${m}_meta" placeholder="Meta numérica ou qualitativa de hoje..." oninput="saveMem('${m}')"></textarea></div>
+    <div class="scard-body">
+      <label class="opt-check">
+        <input type="checkbox" id="${m}_metaCk" onchange="toggleCampoOpt('${m}','meta')"> Registrar meta de hoje
+      </label>
+      <div class="opt-txt-wrap" id="${m}_metaWrap">
+        <textarea class="fta" id="${m}_meta" placeholder="Meta numérica ou qualitativa de hoje..." oninput="saveMem('${m}')"></textarea>
+      </div>
+    </div>
   </div>
   <hr class="doc-hr">
   <div class="scard">
     <div class="scard-head"><span class="scard-title" style="color:var(--pu)">Possíveis impedimentos / Atividades que ficaram pendentes</span></div>
-    <div class="scard-body"><textarea class="fta" id="${m}_imp" placeholder="O que pode bloquear seu dia? O que ficou pendente de ontem?" oninput="saveMem('${m}')"></textarea></div>
+    <div class="scard-body">
+      <label class="opt-check">
+        <input type="checkbox" id="${m}_impCk" onchange="toggleCampoOpt('${m}','imp')"> Registrar impedimentos ou pendências
+      </label>
+      <div class="opt-txt-wrap" id="${m}_impWrap">
+        <textarea class="fta" id="${m}_imp" placeholder="O que pode bloquear seu dia? O que ficou pendente de ontem?" oninput="saveMem('${m}')"></textarea>
+      </div>
+    </div>
   </div>
   <div class="scard">
     <div class="scard-head"><span class="scard-title" style="color:var(--re)">🆘 Apoio necessário</span></div>
     <div class="scard-body">
       <label class="apoio-check">
-        <input type="checkbox" id="${m}_apoioCk" onchange="saveMem('${m}');buildGrid()"> Preciso de apoio da liderança ou de outra área
+        <input type="checkbox" id="${m}_apoioCk" onchange="saveMem('${m}');buildGrid();toggleApoioTxt('${m}')"> Preciso de apoio da liderança ou de outra área
       </label>
-      <textarea class="fta" id="${m}_apoioTxt" placeholder="De quem ou do quê você precisa de ajuda?" oninput="saveMem('${m}')"></textarea>
+      <div class="apoio-txt-wrap" id="${m}_apoioTxtWrap">
+        <textarea class="fta" id="${m}_apoioTxt" placeholder="De quem ou do quê você precisa de ajuda?" oninput="saveMem('${m}')"></textarea>
+      </div>
     </div>
   </div>
 
   <div class="scard">
     <div class="scard-head"><span class="scard-title" style="color:var(--pu)">Melhoria proposta</span></div>
-    <div class="scard-body"><textarea class="fta" id="${m}_mel" placeholder="Sugestão de melhoria para o time ou processo..." oninput="saveMem('${m}')"></textarea></div>
+    <div class="scard-body">
+      <label class="opt-check">
+        <input type="checkbox" id="${m}_melCk" onchange="toggleCampoOpt('${m}','mel')"> Sugerir melhoria pro time ou processo
+      </label>
+      <div class="opt-txt-wrap" id="${m}_melWrap">
+        <textarea class="fta" id="${m}_mel" placeholder="Sugestão de melhoria para o time ou processo..." oninput="saveMem('${m}')"></textarea>
+      </div>
+    </div>
   </div>
 </div>`;
 }
@@ -1672,6 +1905,92 @@ function kSetObs(id,val){
   card.obs=val;
   kSaveDebounced();
   MEMBROS.forEach(m=>refreshLinkedRows(m));
+}
+
+// ── SUBTAREFAS ──
+// Cada card pode ter uma lista `subtarefas` no formato [{id, texto, feito}].
+// O contador na capa mostra "N/M feitos"; a lista fica dentro de um bloco colapsável
+// no rodapé do card. Salva no mesmo JSON `cards` do banco (nenhuma migração).
+function kSubtNewId(){return 's_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function kSubtBadgeHtml(card){
+  const subs=card.subtarefas||[];
+  if(!subs.length)return'';
+  const feitos=subs.filter(s=>s.feito).length;
+  const total=subs.length;
+  const tudoFeito=feitos===total;
+  return `<div class="ksubt-badge ${tudoFeito?'done':''}">✅ ${feitos}/${total}</div>`;
+}
+function kSubtBlocoHtml(card){
+  const subs=card.subtarefas||[];
+  const isCollapsed=(kSubtCollapsed[card.id]!==false)&&subs.length===0; // por padrão: fechado se lista vazia
+  const feitos=subs.filter(s=>s.feito).length;
+  const total=subs.length;
+  return `
+    <div class="ksubt-wrap ${isCollapsed?'collapsed':''}" id="ksubt_${card.id}">
+      <div class="ksubt-head" onclick="kSubtToggle('${card.id}')">
+        <span class="ksubt-caret">▸</span>
+        <span class="ksubt-titulo">Subtarefas${total?` (${feitos}/${total})`:''}</span>
+      </div>
+      <div class="ksubt-body">
+        ${subs.map(s=>`
+          <label class="ksubt-item ${s.feito?'feito':''}">
+            <input type="checkbox" ${s.feito?'checked':''} onchange="kSubtToggleItem('${card.id}','${s.id}')" ${isLocked?'disabled':''}>
+            <span class="ksubt-texto">${esc(s.texto||'')}</span>
+            <button class="ksubt-del" onclick="event.stopPropagation();kSubtRemove('${card.id}','${s.id}')" title="Remover" ${isLocked?'style="display:none"':''}>×</button>
+          </label>`).join('')}
+        <div class="ksubt-add">
+          <input type="text" class="ksubt-input" id="ksubtin_${card.id}" placeholder="+ Adicionar subtarefa..." onkeydown="if(event.key==='Enter'){kSubtAdd('${card.id}');}" ${isLocked?'disabled':''}>
+        </div>
+      </div>
+    </div>`;
+}
+let kSubtCollapsed={};
+try{const j=localStorage.getItem('kSubtCollapsed');if(j)kSubtCollapsed=JSON.parse(j)||{};}catch(e){}
+function kSubtToggle(cardId){
+  const wrap=document.getElementById('ksubt_'+cardId);
+  if(!wrap)return;
+  const nowCollapsed=!wrap.classList.contains('collapsed');
+  wrap.classList.toggle('collapsed',nowCollapsed);
+  kSubtCollapsed[cardId]=nowCollapsed;
+  try{localStorage.setItem('kSubtCollapsed',JSON.stringify(kSubtCollapsed))}catch(e){}
+}
+function kSubtAdd(cardId){
+  if(isLocked)return;
+  const inp=document.getElementById('ksubtin_'+cardId);
+  if(!inp)return;
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const card=cacheKanban.find(c=>c.id===cardId);
+  if(!card)return;
+  if(!card.subtarefas)card.subtarefas=[];
+  card.subtarefas.push({id:kSubtNewId(),texto:txt,feito:false});
+  kSubtCollapsed[cardId]=false; // se acabou de criar, mantém aberto
+  renderKanban();
+  kSaveDebounced();
+  setTimeout(()=>{const el=document.getElementById('ksubtin_'+cardId);if(el)el.focus();},50);
+}
+function kSubtToggleItem(cardId,subId){
+  if(isLocked)return;
+  const card=cacheKanban.find(c=>c.id===cardId);
+  if(!card||!card.subtarefas)return;
+  const s=card.subtarefas.find(x=>x.id===subId);
+  if(!s)return;
+  s.feito=!s.feito;
+  renderKanban();
+  kSaveDebounced();
+  // Se marcou tudo, dispara confete pequeno
+  if(s.feito&&card.subtarefas.every(x=>x.feito)){
+    const el=document.querySelector('.ksubt-badge.done');
+    if(el){const r=el.getBoundingClientRect();dispararConfete(r.left+r.width/2,r.top+r.height/2);}
+  }
+}
+function kSubtRemove(cardId,subId){
+  if(isLocked)return;
+  const card=cacheKanban.find(c=>c.id===cardId);
+  if(!card||!card.subtarefas)return;
+  card.subtarefas=card.subtarefas.filter(x=>x.id!==subId);
+  renderKanban();
+  kSaveDebounced();
 }
 function kToggleDestaque(id){
   if(isLocked)return;
@@ -1943,6 +2262,7 @@ function renderKanban(){
         ${atrasoBadge}
         ${card.destaque?'<div class="kdestaque-badge">⚠️ ATENÇÃO DA LIDERANÇA</div>':''}
         ${depBloqBadgeHtml('k:'+card.id)}
+        ${kSubtBadgeHtml(card)}
         <div class="kcard-title">${esc(card.titulo)}</div>
         ${depMostraHtml(card.dependeDe)}
         <div class="kcard-meta">
@@ -1979,6 +2299,7 @@ function renderKanban(){
           📎 Anexar arquivo
           <input type="file" style="display:none" onchange="kUploadAnexoInput(event,'${card.id}')">
         </label>
+        ${kSubtBlocoHtml(card)}
       </div>`;
     }).join(''):'';
     const planHtml=planFiltradas.map(p=>{
@@ -2003,8 +2324,69 @@ function renderKanban(){
         ${p.prazo?`<div class="kplan-prazo">📅 ${esc(formatPrazoLabel(p.prazo,p.hora,p.coluna==='feito'?'Concluído':''))}</div>`:''}
       </div>`;
     }).join('');
-    const finalHtml=cardsHtml+planHtml;
-    body.innerHTML=finalHtml||'<div class="kempty">Nenhum card aqui</div>';
+    // Aplica classe do modo escolhido na coluna
+    body.classList.remove('mode-compacto','mode-pessoa');
+    if(kLayout==='compacto')body.classList.add('mode-compacto');
+    if(kLayout==='pessoa')body.classList.add('mode-pessoa');
+
+    if(kLayout==='pessoa'){
+      // Agrupa cards + planejadas por responsável
+      const grupos={};
+      const ordem=[];
+      const push=(m,html)=>{const key=m||'__sem__';if(!grupos[key]){grupos[key]={membro:m||null,html:''};ordem.push(key);}grupos[key].html+=html;};
+      cards.forEach((card,i)=>{
+        const respColor=card.responsavel?MCOLOR[card.responsavel]:null;
+        const cxv=card.complexidade||'Média';
+        const atraso=computarAtraso(card.prazo,card.hora,card.coluna);
+        const atrasoCls=atraso?(atraso.nivel==='muito-atrasado'?'muito-atrasado':'atrasado'):'';
+        const atrasoBadge=atraso?(atraso.nivel==='muito-atrasado'?`<div class="katraso-badge muito">🔴 MUITO ATRASADO — ${atraso.dias}d</div>`:`<div class="katraso-badge">⏰ ATRASADO — ${atraso.dias}d</div>`):'';
+        // Reusa a mesma marcação simplificada
+        push(card.responsavel,`
+        <div class="kcard ${card.destaque?'destaque':''} ${atrasoCls} ${depEstaBloqueado('k:'+card.id)?'dep-bloq':''}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${card.id}')"
+             ondragover="kCardDragOver(event)" ondragleave="this.classList.remove('dragover-file')" ondrop="kDropFile(event,'${card.id}')"
+             style="border-left-color:${respColor||'var(--b2)'}">
+          ${atrasoBadge}${card.destaque?'<div class="kdestaque-badge">⚠️ ATENÇÃO DA LIDERANÇA</div>':''}${depBloqBadgeHtml('k:'+card.id)}
+          <div class="kcard-title">${esc(card.titulo)}</div>
+          <div class="kcard-meta"><span class="kcx ${kx(cxv)}">${cxv}</span></div>
+        </div>`);
+      });
+      planFiltradas.forEach(p=>{
+        const respColor=MCOLOR[p.responsavel];
+        const atraso=computarAtraso(p.prazo,p.hora,p.coluna==='feito'?'feito':'');
+        const atrasoCls=atraso?(atraso.nivel==='muito-atrasado'?'muito-atrasado':'atrasado'):'';
+        push(p.responsavel,`
+        <div class="kcard kplan ${atrasoCls}" draggable="${!isLocked}" ondragstart="kDragStart(event,'${p.id}')"
+             onclick="goTab('${p.responsavel}')" title="Do planejamento de ${MLABEL[p.responsavel]}"
+             style="border-left-color:${respColor}">
+          <div class="kplan-badge">👤 Planejamento</div>
+          <div class="kcard-title">${esc(p.titulo)}</div>
+          <div class="kcard-meta"><span class="kcx ${kx(p.complexidade)}">${p.complexidade}</span></div>
+        </div>`);
+      });
+      const finalHtml=ordem.map(key=>{
+        const g=grupos[key];
+        const m=g.membro;
+        const label=m?MLABEL[m]:'Sem responsável';
+        const ini=m?MINIC[m]:'?';
+        const cor=m?MCOLOR[m]:'#9E9A94';
+        const collapsedKey=c+':'+(m||'__sem__');
+        const isCollapsed=!!kPersonCollapsed[collapsedKey];
+        const count=(g.html.match(/<div class="kcard/g)||[]).length;
+        return `<div class="kperson-group ${isCollapsed?'collapsed':''}" data-key="${collapsedKey}">
+          <div class="kperson-head" onclick="kTogglePessoa('${c}','${m||''}')">
+            <span class="kav" style="background:${cor}">${ini}</span>
+            <span class="kperson-name">${label}</span>
+            <span class="kperson-count">${count}</span>
+            <span class="kperson-toggle">▼</span>
+          </div>
+          <div class="kperson-cards">${g.html}</div>
+        </div>`;
+      }).join('');
+      body.innerHTML=finalHtml||'<div class="kempty">Nenhum card aqui</div>';
+    } else {
+      const finalHtml=cardsHtml+planHtml;
+      body.innerHTML=finalHtml||'<div class="kempty">Nenhum card aqui</div>';
+    }
   });
   document.querySelectorAll('.karb').forEach(el=>el.classList.toggle('hid',isLocked));
   MEMBROS.forEach(m=>{refreshLinkedRows(m);atualizarBadgeCapacidade(m);});
@@ -2076,6 +2458,23 @@ function atualizarBadgeCapacidade(m){
 
 // ── FILTROS DO KANBAN ──
 let kFiltroResp='',kFiltroComplex='';
+let kLayout=(function(){try{return localStorage.getItem('kanbanLayout')||'lista'}catch(e){return 'lista'}})();
+let kPersonCollapsed={};
+try{const j=localStorage.getItem('kPersonCollapsed');if(j)kPersonCollapsed=JSON.parse(j)||{};}catch(e){}
+function kSetLayout(m){
+  if(!['lista','compacto','pessoa'].includes(m))m='lista';
+  kLayout=m;
+  try{localStorage.setItem('kanbanLayout',m)}catch(e){}
+  document.querySelectorAll('.klayout-btn').forEach(b=>b.classList.toggle('on',b.dataset.layout===m));
+  renderKanban();
+}
+function kTogglePessoa(coluna,membro){
+  const key=coluna+':'+(membro||'__sem__');
+  kPersonCollapsed[key]=!kPersonCollapsed[key];
+  try{localStorage.setItem('kPersonCollapsed',JSON.stringify(kPersonCollapsed))}catch(e){}
+  const g=document.querySelector(`.kperson-group[data-key="${key}"]`);
+  if(g)g.classList.toggle('collapsed',kPersonCollapsed[key]);
+}
 function kAplicarFiltros(){
   kFiltroResp=document.getElementById('kFiltroResp').value;
   kFiltroComplex=document.getElementById('kFiltroComplex').value;
@@ -2160,6 +2559,17 @@ function loadMem(m){
   const apoioCkEl=document.getElementById(m+'_apoioCk');
   if(apoioCkEl)apoioCkEl.checked=!!o.apoioCk;
   sv(m+'_apoioTxt',o.apoioTxt);
+  toggleApoioTxt(m);
+  // Se algum dos campos opcionais (meta/imp/mel) tem texto salvo, marca o checkbox e mostra
+  ['meta','imp','mel'].forEach(campo=>{
+    const ck=document.getElementById(m+'_'+campo+'Ck');
+    const wrap=document.getElementById(m+'_'+campo+'Wrap');
+    const ta=document.getElementById(m+'_'+campo);
+    if(!ck||!wrap||!ta)return;
+    const temTexto=!!(ta.value&&ta.value.trim());
+    ck.checked=temTexto;
+    wrap.classList.toggle('on',temTexto);
+  });
   [1,2,3].forEach(n=>{
     sv(m+'_t'+n+'h',o['t'+n+'h']);
     toggleHoraVis(document.getElementById(m+'_t'+n+'p'),document.getElementById(m+'_t'+n+'h'));
@@ -2308,6 +2718,17 @@ function startPolling(){
     const a=document.activeElement;
     if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'))return;
     if(document.getElementById('hDr').classList.contains('on'))return;
+    // Virada de dia: se o Victor deixou o site aberto e chegou 00:00, curDate ainda aponta pro dia
+    // anterior. Detecta e migra automaticamente pro dia novo, disparando a transferência de pendentes.
+    const hoje=todayStr();
+    if(curDate<hoje&&document.getElementById('datePicker').value===curDate){
+      curDate=hoje;
+      document.getElementById('datePicker').value=curDate;
+      toast('📅 Novo dia! Atualizando…');
+      await loadAll();
+      await checkAllTransfers();
+      return; // esse ciclo já refrescou tudo
+    }
     try{
       const[day,mems,krow]=await Promise.all([apiGetDay(curDate),apiGetAllMem(curDate),apiGetKanbanRow(curDate)]);
       cacheDay=day;cacheMem=mems;cacheKanban=krow.cards||[];cacheKanbanMeta={transferido:!!krow.transferido};setConn('online');
@@ -2319,7 +2740,11 @@ function startPolling(){
       try{const r=await cCalcular();document.getElementById('cargaBarrasWrap').innerHTML=cBarrasHtml(r);}catch(e){}
       cTimelineCarregar();
     }
-    if(document.getElementById('page-visao').classList.contains('on'))paChecarAlertas();
+    if(document.getElementById('page-visao').classList.contains('on')){
+      // Reflete no dashboard qualquer mudança que outras pessoas fizeram nos últimos 20s
+      buildGrid();
+      paChecarAlertas();
+    }
   },20000);
 }
 
