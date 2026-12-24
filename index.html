@@ -487,6 +487,26 @@ tr.ativ-atrasada .ipclock,tr.ativ-muito-atrasada .ipclock,
 
 .mcard.apoio{box-shadow:0 0 0 1.5px var(--re),var(--sh)}
 .apoio-badge{background:var(--re);color:white;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px}
+/* ── 🌴 FÉRIAS ── */
+.ferias-toggle{display:inline-flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--b);border-radius:20px;padding:5px 12px 5px 8px;font-size:11.5px;color:var(--t2);cursor:pointer;user-select:none;font-weight:600;transition:all .15s}
+.ferias-toggle:hover{border-color:#F5A623;color:#B45309}
+.ferias-toggle input{cursor:pointer;width:14px;height:14px;accent-color:#F5A623;margin:0}
+.ferias-toggle input:checked ~ span{color:#B45309}
+.ferias-badge-inline{display:none;margin-left:10px;background:linear-gradient(135deg,#F5A623,#E58E0D);color:white;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;vertical-align:middle;letter-spacing:.02em}
+:root[data-theme="dark"] .ferias-badge-inline{background:linear-gradient(135deg,#C97B1A,#A56510)}
+
+/* Página individual com visual atenuado quando a pessoa está de férias */
+.page.on-ferias .scard,.page.on-ferias .dt{opacity:.55;pointer-events:none}
+.page.on-ferias .mhero,.page.on-ferias .ferias-toggle,.page.on-ferias .back-btn{opacity:1;pointer-events:auto}
+.page.on-ferias::before{content:"🌴 Esta pessoa está de férias — as atividades abaixo estão pausadas e não contam nos indicadores";display:block;background:linear-gradient(135deg,#FFF8E1,#FFE9B8);color:#8a5b00;font-weight:600;font-size:13px;text-align:center;padding:10px 16px;border:1px solid #F5CA68;border-radius:8px;margin:0 0 14px}
+:root[data-theme="dark"] .page.on-ferias::before{background:linear-gradient(135deg,#3D2E12,#4A3820);color:#F5CA68;border-color:#6B4A1A}
+
+/* Linha da pessoa de férias na Visão do time */
+.v2-team-row.ferias-row{opacity:.72;background:linear-gradient(90deg,rgba(245,166,35,0.06),transparent 70%);border-radius:6px;padding-left:4px;padding-right:4px;margin-left:-4px;margin-right:-4px}
+.v2-ferias-badge{display:inline-block;font-size:10px;font-weight:700;color:white;background:linear-gradient(135deg,#F5A623,#E58E0D);padding:1px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.v2-team-foot-ferias{background:linear-gradient(90deg,#FFF8E1,transparent 80%);color:#8a5b00;border:1px solid #F5CA68;margin-top:8px}
+:root[data-theme="dark"] .v2-team-foot-ferias{background:linear-gradient(90deg,#3D2E12,transparent 80%);color:#F5CA68;border-color:#6B4A1A}
+
 .apoio-check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t);margin-bottom:9px;cursor:pointer;font-weight:500}
 .apoio-check input{cursor:pointer;width:15px;height:15px}
 .apoio-check{margin-bottom:0}
@@ -632,6 +652,8 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 
 /* ── PLANO DE AÇÃO ── */
 .pa-linha-btn{color:#8a6300}
+.ativ-del-btn{color:var(--t3)}
+.ativ-del-btn:hover{border-color:var(--re)!important;color:var(--re)!important;background:var(--reb)!important}
 .pa-linha-btn:hover{border-color:var(--ye);color:#4a3800;background:var(--yeb)}
 .pa-card-btn{border-color:var(--yeb)!important;color:#8a6300!important}
 .pa-card-btn:hover{border-color:var(--ye)!important;background:var(--yeb)!important}
@@ -659,6 +681,31 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 .pa-card-linha{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
 .pa-card-info{background:var(--s2);padding:3px 9px;border-radius:12px}
 .pa-vazio{padding:40px;text-align:center;color:var(--t3);font-size:13px;font-style:italic;background:var(--s);border:1px dashed var(--b);border-radius:8px}
+
+/* ── 👔 LIDERANÇA ── */
+.lid-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.lid-titulo{margin:0;font-size:20px;color:var(--t)}
+.lid-sub{font-size:12px;color:var(--t3);margin-top:2px}
+.lid-filtros{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.lid-filtros select{border:1px solid var(--b);border-radius:8px;padding:6px 12px;font-size:12.5px;color:var(--t2);background:var(--s);cursor:pointer;outline:none}
+.lid-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.lid-board{grid-template-columns:1fr}}
+.lid-col{background:var(--s2);border:1px solid var(--b);border-radius:10px;display:flex;flex-direction:column;min-height:200px}
+.lid-col-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--b);font-size:13px;font-weight:600;color:var(--t)}
+.lid-col-count{background:var(--s);color:var(--t3);font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px}
+.lid-col-body{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:50px;flex:1;transition:background .12s}
+.lid-col-body.dragover{background:var(--pul)}
+.lid-card{background:var(--s);border:1px solid var(--b);border-left:3px solid #8E6CB0;border-radius:8px;padding:10px 12px;position:relative;cursor:grab;transition:box-shadow .12s}
+.lid-card:hover{box-shadow:var(--sh)}
+.lid-card:active{cursor:grabbing}
+.lid-card-titulo{font-size:13px;font-weight:600;color:var(--t);margin-bottom:5px;padding-right:18px;line-height:1.35}
+.lid-card-sup{font-size:11px;color:var(--pu);font-weight:600;margin-bottom:4px;display:inline-block;background:var(--pul);padding:1px 8px;border-radius:12px}
+.lid-card-desc{font-size:11.5px;color:var(--t2);margin-top:6px;line-height:1.35}
+.lid-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:10.5px;color:var(--t3);flex-wrap:wrap}
+.lid-card-origem{font-style:italic}
+.lid-card-prazo{color:var(--t2);font-weight:600}
+.lid-card-edit{background:none;border:1px dashed var(--b);border-radius:5px;color:var(--t3);font-size:11px;padding:4px 10px;margin-top:6px;cursor:pointer;width:100%}
+.lid-card-edit:hover{border-color:var(--pu);color:var(--pu);background:var(--pul);border-style:solid}
 
 /* Alerta na Visão Geral */
 .pa-alerta{background:linear-gradient(90deg,var(--yeb),white);border:1px solid var(--ye);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -814,8 +861,9 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
   <div class="tab"    data-tab="kanban"    onclick="goTab('kanban')">📋 Kanban</div>
   <div class="tab"    data-tab="balancos"  onclick="goTab('balancos')">📊 Balanços</div>
   <div class="tab"    data-tab="planos"    onclick="goTab('planos')">📋 Planos de Ação<span class="notif-dot" id="notifdot_planos"></span></div>
+  <div class="tab"    data-tab="lideranca" onclick="goTab('lideranca')">👔 Liderança<span class="notif-dot" id="notifdot_lideranca"></span></div>
   <div class="tab"    data-tab="henrique"  onclick="goTab('henrique')">👤 Henrique<span class="notif-dot" id="notifdot_henrique"></span></div>
-  <div class="tab"    data-tab="isabela"   onclick="goTab('isabela')">👤 Isabela<span class="notif-dot" id="notifdot_isabela"></span></div>
+  <div class="tab"    data-tab="ana"       onclick="goTab('ana')">👤 Ana<span class="notif-dot" id="notifdot_ana"></span></div>
   <div class="tab"    data-tab="wanderson" onclick="goTab('wanderson')">👤 Wanderson<span class="notif-dot" id="notifdot_wanderson"></span></div>
   <div class="tab"    data-tab="matheus"   onclick="goTab('matheus')">👤 Matheus<span class="notif-dot" id="notifdot_matheus"></span></div>
   <div class="tab"    data-tab="victor"    onclick="goTab('victor')">👤 Victor<span class="notif-dot" id="notifdot_victor"></span></div>
@@ -891,6 +939,24 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 </div>
 </div>
 
+<div class="page" id="page-lideranca">
+<div class="wrap">
+  <div class="lid-header">
+    <div>
+      <h2 class="lid-titulo">👔 Liderança</h2>
+      <div class="lid-sub">Tarefas que só os superiores podem fazer — atribuídas pela equipe pra acompanhamento deles</div>
+    </div>
+    <button class="pa-btn-primary" onclick="lidAbrirNovo()">+ Nova tarefa</button>
+  </div>
+  <div class="lid-filtros">
+    <select id="lidFiltroSup" onchange="lidRenderizar()">
+      <option value="">👤 Todos os superiores</option>
+    </select>
+  </div>
+  <div class="lid-board" id="lidBoard"></div>
+</div>
+</div>
+
 <div class="page" id="page-kanban">
 <div class="kwrap">
   <div class="chips" id="kanbanChips"></div>
@@ -899,7 +965,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
       <option value="">👤 Todos os responsáveis</option>
       <option value="__sem__">Sem atribuição</option>
       <option value="henrique">Henrique</option>
-      <option value="isabela">Isabela</option>
+      <option value="ana">Ana</option>
       <option value="wanderson">Wanderson</option>
       <option value="matheus">Matheus</option>
       <option value="victor">Victor</option>
@@ -935,7 +1001,7 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 </div>
 
 <div class="page" id="page-henrique"></div>
-<div class="page" id="page-isabela"></div>
+<div class="page" id="page-ana"></div>
 <div class="page" id="page-wanderson"></div>
 <div class="page" id="page-matheus"></div>
 <div class="page" id="page-victor"></div>
@@ -959,10 +1025,10 @@ tr.dep-bloq .ativ-nome{background:rgba(245,192,77,0.05)}
 const SUPABASE_URL = 'https://thogdxrpspxpkpojkrcx.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRob2dkeHJwc3B4cGtwb2prcmN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5MTM0MDcsImV4cCI6MjA5ODQ4OTQwN30.4wbZslr4yl37kYLflPvRzx5xhE1toTlFIDMXgCccwW0';
 
-const MEMBROS=['henrique','isabela','wanderson','matheus','victor','igor'];
-const MLABEL={henrique:'Henrique',isabela:'Isabela',wanderson:'Wanderson',matheus:'Matheus',victor:'Victor',igor:'Igor'};
-const MCOLOR={henrique:'#7030A0',isabela:'#C0392B',wanderson:'#1565C0',matheus:'#2E7D32',victor:'#E65100',igor:'#6D4C41'};
-const MINIC={henrique:'HE',isabela:'IS',wanderson:'WA',matheus:'MA',victor:'VI',igor:'IG'};
+const MEMBROS=['henrique','ana','wanderson','matheus','victor','igor'];
+const MLABEL={henrique:'Henrique',ana:'Ana',wanderson:'Wanderson',matheus:'Matheus',victor:'Victor',igor:'Igor'};
+const MCOLOR={henrique:'#7030A0',ana:'#C0392B',wanderson:'#1565C0',matheus:'#2E7D32',victor:'#E65100',igor:'#6D4C41'};
+const MINIC={henrique:'HE',ana:'AN',wanderson:'WA',matheus:'MA',victor:'VI',igor:'IG'};
 
 let curDate=todayStr(),isLocked=false,sb=null,cacheDay={dados:{},transferido:false},cacheMem={};
 let DEMO_MODE=false;
@@ -1000,7 +1066,7 @@ function seedDemoData(){
     {atividade:'Reunião de alinhamento',prioridade:'Média',status:'Pendente',prazo:'',obs:''},
     {atividade:'Documentar processos',prioridade:'Baixa',status:'Pendente',prazo:'',obs:''}
   ]};
-  demoMem[d+'|isabela']={apoioCk:true,apoioTxt:'Preciso de acesso ao sistema financeiro pra fechar o relatório.',ativs:[
+  demoMem[d+'|ana']={apoioCk:true,apoioTxt:'Preciso de acesso ao sistema financeiro pra fechar o relatório.',ativs:[
     {atividade:'Ticket #4521 crítico',prioridade:'Alta',status:'Pendente',prazo:'',obs:''},
     {atividade:'Atualizar dashboard',prioridade:'Média',status:'Pendente',prazo:'',obs:''}
   ]};
@@ -1024,6 +1090,7 @@ function seedDemoData(){
   apiGetWipLimits().then(l=>{cacheWipLimits=l||{};renderKanban();}).catch(()=>{});
   apiGetCargaConfig().then(c=>{cacheCargaConfig=c||{};MEMBROS.forEach(m=>atualizarBadgeCapacidade(m));}).catch(()=>{});
   apiGetPaThresholds().then(t=>{cacheThresholds=t;}).catch(()=>{});
+  apiGetLideranca().then(ts=>{cacheLideranca=ts||[];lidAtualizarNotifDot();}).catch(()=>{});
   apiGetPlanos().then(ps=>{cachePlanos=ps||[];paAtualizarNotifDot();paChecarAlertas();MEMBROS.forEach(m=>{document.querySelectorAll('#tbody_'+m+' tr[data-ativ-id]').forEach(tr=>depAtualizarLinhaAtiv(tr));});}).catch(()=>{});
   loadAll().then(()=>checkAllTransfers()).then(()=>{ if(!DEMO_MODE) startPolling(); });
 })();
@@ -1136,6 +1203,200 @@ function toggleCampoOpt(m,campo){
     if(ta&&ta.value){ta.value='';saveMem(m);}
   }
 }
+// ══════════════════════════════════════════
+// 👔 LIDERANÇA — quadro Kanban simples pros superiores
+// ══════════════════════════════════════════
+// Cada tarefa tem: id, titulo, superior (nome), origem (quem atribuiu), prazo, status, criado_em.
+// Armazenamento: tabela nova 'lideranca_tarefas' no Supabase (criada via SQL separado).
+let cacheLideranca=[];
+let lidFiltroSup='';
+const LID_COLS=['afazer','fazendo','feito'];
+const LID_COL_LABEL={afazer:'A Fazer',fazendo:'Em andamento',feito:'Concluído'};
+const LID_SUPERIORES_PADRAO=[]; // começa vazia; cada tarefa cria/usa um nome livre
+const demoLideranca=[];
+
+async function apiGetLideranca(){
+  if(DEMO_MODE)return demoLideranca.slice();
+  const{data,error}=await sb.from('lideranca_tarefas').select('*').order('criado_em',{ascending:false});
+  if(error)throw error;
+  return data||[];
+}
+async function apiSaveLideranca(t){
+  if(DEMO_MODE){
+    const i=demoLideranca.findIndex(x=>x.id===t.id);
+    if(i>=0)demoLideranca[i]=t;else demoLideranca.push(t);
+    return;
+  }
+  const{error}=await sb.from('lideranca_tarefas').upsert(t,{onConflict:'id'});
+  if(error)throw error;
+}
+async function apiDeleteLideranca(id){
+  if(DEMO_MODE){const i=demoLideranca.findIndex(x=>x.id===id);if(i>=0)demoLideranca.splice(i,1);return;}
+  const{error}=await sb.from('lideranca_tarefas').delete().eq('id',id);
+  if(error)throw error;
+}
+
+function lidNewId(){return 'lid_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+
+async function lidCarregar(){
+  try{cacheLideranca=await apiGetLideranca();}catch(e){cacheLideranca=[];}
+  lidRenderizar();
+  lidAtualizarNotifDot();
+}
+
+function lidSuperioresNoCache(){
+  const s=new Set();
+  cacheLideranca.forEach(t=>{if(t.superior)s.add(t.superior);});
+  return Array.from(s).sort();
+}
+
+function lidRenderizar(){
+  const el=document.getElementById('lidBoard');
+  if(!el)return;
+  // Popula filtro de superiores (atualiza a cada render)
+  const filtroSel=document.getElementById('lidFiltroSup');
+  if(filtroSel){
+    const atual=filtroSel.value;
+    filtroSel.innerHTML='<option value="">👤 Todos os superiores</option>'+lidSuperioresNoCache().map(s=>`<option value="${esc(s)}" ${s===atual?'selected':''}>${esc(s)}</option>`).join('');
+    lidFiltroSup=filtroSel.value;
+  }
+  const tarefas=lidFiltroSup?cacheLideranca.filter(t=>t.superior===lidFiltroSup):cacheLideranca;
+  el.innerHTML=LID_COLS.map(col=>{
+    const lista=tarefas.filter(t=>(t.status||'afazer')===col);
+    return `<div class="lid-col">
+      <div class="lid-col-head"><span>${LID_COL_LABEL[col]}</span><span class="lid-col-count">${lista.length}</span></div>
+      <div class="lid-col-body" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="lidDrop(event,'${col}')">
+        ${lista.length?lista.map(t=>{
+          const atraso=computarAtraso(t.prazo,'',col==='feito'?'feito':'');
+          const atrasoBadge=atraso?(atraso.nivel==='muito-atrasado'?`<div class="katraso-badge muito">🔴 ${atraso.dias}d</div>`:`<div class="katraso-badge">⏰ ${atraso.dias}d</div>`):'';
+          const origem=t.origem_membro?MLABEL[t.origem_membro]||t.origem_membro:'Time';
+          return `<div class="lid-card" draggable="true" ondragstart="lidDragStart(event,'${t.id}')">
+            <button class="kdel" onclick="lidExcluir('${t.id}')" title="Remover">×</button>
+            ${atrasoBadge}
+            <div class="lid-card-titulo">${esc(t.titulo||'')}</div>
+            <div class="lid-card-sup">👔 ${esc(t.superior||'—')}</div>
+            ${t.descricao?`<div class="lid-card-desc">${esc(t.descricao)}</div>`:''}
+            <div class="lid-card-foot">
+              <span class="lid-card-origem" title="Quem atribuiu">de ${esc(origem)}</span>
+              ${t.prazo?`<span class="lid-card-prazo">📅 ${esc(formatPrazoLabel(t.prazo,'',col==='feito'?'Concluído':''))}</span>`:''}
+            </div>
+            <button class="lid-card-edit" onclick="lidEditar('${t.id}')" title="Editar">✏️ Editar</button>
+          </div>`;
+        }).join(''):'<div class="kempty">Nenhuma tarefa aqui</div>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function lidAtualizarNotifDot(){
+  const dot=document.getElementById('notifdot_lideranca');
+  if(!dot)return;
+  const ativas=cacheLideranca.filter(t=>(t.status||'afazer')!=='feito').length;
+  dot.classList.toggle('on',ativas>0);
+  dot.textContent=ativas>0?ativas:'';
+}
+
+let lidDragId=null;
+function lidDragStart(ev,id){lidDragId=id;ev.dataTransfer.effectAllowed='move';}
+async function lidDrop(ev,col){
+  ev.preventDefault();
+  ev.currentTarget.classList.remove('dragover');
+  const id=lidDragId;lidDragId=null;
+  if(!id)return;
+  const t=cacheLideranca.find(x=>x.id===id);
+  if(!t||t.status===col)return;
+  t.status=col;
+  try{await apiSaveLideranca(t);lidRenderizar();lidAtualizarNotifDot();toast(`✓ "${t.titulo}" → ${LID_COL_LABEL[col]}`);}
+  catch(e){toast('⚠️ Erro ao salvar');}
+}
+
+let lidEditandoId=null;
+function lidAbrirNovo(){lidEditandoId=null;lidAbrirModal({});}
+function lidEditar(id){
+  const t=cacheLideranca.find(x=>x.id===id);
+  if(!t)return;
+  lidEditandoId=id;
+  lidAbrirModal(t);
+}
+async function lidExcluir(id){
+  const t=cacheLideranca.find(x=>x.id===id);
+  if(!t)return;
+  if(!confirm(`Excluir a tarefa "${t.titulo}"?`))return;
+  try{await apiDeleteLideranca(id);cacheLideranca=cacheLideranca.filter(x=>x.id!==id);lidRenderizar();lidAtualizarNotifDot();toast('🗑️ Tarefa excluída');}
+  catch(e){toast('⚠️ Erro ao excluir');}
+}
+
+function lidAbrirModal(dados){
+  dados=dados||{};
+  const modal=document.getElementById('lidModal');
+  if(!modal)return;
+  document.getElementById('lidModalTitulo').textContent=lidEditandoId?'✏️ Editar tarefa':'👔 Nova tarefa pra liderança';
+  document.getElementById('lid_titulo').value=dados.titulo||'';
+  document.getElementById('lid_superior').value=dados.superior||'';
+  document.getElementById('lid_descricao').value=dados.descricao||'';
+  document.getElementById('lid_prazo').value=normalizarPrazo(dados.prazo||'');
+  // Datalist com sugestões de superiores já usados antes
+  const dl=document.getElementById('lid_superioresLista');
+  if(dl)dl.innerHTML=lidSuperioresNoCache().map(s=>`<option value="${esc(s)}"></option>`).join('');
+  modal.classList.add('on');
+  setTimeout(()=>document.getElementById('lid_titulo').focus(),80);
+}
+function lidFecharModal(){
+  const modal=document.getElementById('lidModal');
+  if(modal)modal.classList.remove('on');
+  lidEditandoId=null;
+}
+async function lidSalvarModal(){
+  const titulo=document.getElementById('lid_titulo').value.trim();
+  const superior=document.getElementById('lid_superior').value.trim();
+  if(!titulo){toast('⚠️ Preencha o título da tarefa');return;}
+  if(!superior){toast('⚠️ Diga pra qual superior é a tarefa');return;}
+  const existing=lidEditandoId?cacheLideranca.find(x=>x.id===lidEditandoId):null;
+  const t={
+    id:lidEditandoId||lidNewId(),
+    titulo,
+    superior,
+    descricao:document.getElementById('lid_descricao').value.trim(),
+    prazo:document.getElementById('lid_prazo').value,
+    status:existing?existing.status:'afazer',
+    origem_membro:existing?existing.origem_membro:null,
+    criado_em:existing?existing.criado_em:new Date().toISOString()
+  };
+  try{
+    await apiSaveLideranca(t);
+    const i=cacheLideranca.findIndex(x=>x.id===t.id);
+    if(i>=0)cacheLideranca[i]=t;else cacheLideranca.unshift(t);
+    lidRenderizar();
+    lidAtualizarNotifDot();
+    lidFecharModal();
+    toast(lidEditandoId?'✏️ Tarefa atualizada':'👔 Tarefa criada pra liderança');
+  }catch(e){toast('⚠️ Erro ao salvar');}
+}
+
+// ── 🌴 FÉRIAS ──
+// Quando uma pessoa está marcada como "De férias", suas atividades ficam pausadas:
+// - A página individual ganha um visual mais apagado (atenuado) com um aviso no topo
+// - Na Visão do time, aparece o badge "🌴 De férias" e ela é EXCLUÍDA dos contadores
+//   (pendentes, concluídas, bloqueadas, carga de trabalho, prioridades em foco)
+// - Na aba Balanços, idem — não entra em nenhum indicador
+function toggleFerias(m){
+  saveMem(m);
+  aplicarFerias(m);
+  buildGrid();
+}
+function aplicarFerias(m){
+  const ck=document.getElementById(m+'_feriasCk');
+  const badge=document.getElementById(m+'_feriasBadgeMhero');
+  if(!ck)return;
+  const ferias=!!ck.checked;
+  const page=document.getElementById('page-'+m);
+  if(page)page.classList.toggle('on-ferias',ferias);
+  if(badge)badge.style.display=ferias?'inline-flex':'none';
+}
+function estaDeFerias(m){
+  return !!((cacheMem[m]||{}).ferias);
+}
+
 function toggleApoioTxt(m){
   const ck=document.getElementById(m+'_apoioCk');
   const wrap=document.getElementById(m+'_apoioTxtWrap');
@@ -1423,6 +1684,7 @@ function goTab(t){
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('on',el.id==='page-'+t));
   if(t==='balancos'){bCarregar();cCarregar();cTimelineCarregar();}
   if(t==='planos')paCarregar();
+  if(t==='lideranca')lidCarregar();
   if(t==='visao'){
     // Sempre que volta pra Visão Geral, recalcula tudo com o cacheMem/cacheKanban atuais.
     // Também busca dados frescos do banco se passou tempo, pra pegar mudanças que outras pessoas
@@ -1492,6 +1754,7 @@ function renderV2Metrics(){
   const el=document.getElementById('v2Metrics');if(!el)return;
   let total=0,concluidas=0,pendentes=0,andamento=0,alta_pend=0,bloqueadas=0;
   MEMBROS.forEach(m=>{
+    if(estaDeFerias(m))return; // 🌴 pessoas de férias não contam
     const ativs=[...(((cacheMem[m]||{}).ativs)||[]),...getKanbanAtivsFor(m)];
     ativs.forEach(a=>{
       if(!a.atividade)return;
@@ -1502,10 +1765,12 @@ function renderV2Metrics(){
     });
   });
   (cacheKanban||[]).forEach(c=>{
+    if(c.responsavel&&estaDeFerias(c.responsavel))return; // 🌴 cards atribuídos a quem está de férias ficam pausados
     if(c.coluna==='bloqueado')bloqueadas++;
     else if(depEstaBloqueado&&depEstaBloqueado('k:'+c.id))bloqueadas++;
   });
   MEMBROS.forEach(m=>{
+    if(estaDeFerias(m))return;
     const ativs=((cacheMem[m]||{}).ativs)||[];
     ativs.forEach(a=>{if(a.id&&depEstaBloqueado&&depEstaBloqueado('a:'+a.id)&&a.status!=='Concluído')bloqueadas++;});
   });
@@ -1543,8 +1808,21 @@ function renderV2Team(){
   // Barra por pessoa: % de atividades concluídas / total das dela hoje (planejadas + kanban)
   let sobrecarregados=[];
   let precisamApoio=[];
+  let ferias=[];
   el.innerHTML=MEMBROS.map(m=>{
     const o=cacheMem[m]||{};
+    const deFerias=!!o.ferias;
+    if(deFerias){
+      ferias.push(MLABEL[m]);
+      return`<div class="v2-team-row ferias-row" onclick="goTab('${m}')">
+        <div class="v2-team-av" style="background:${MCOLOR[m]};opacity:.5">${MINIC[m]}</div>
+        <div class="v2-team-mid">
+          <div class="v2-team-name">${MLABEL[m]} <span class="v2-ferias-badge">🌴 De férias</span></div>
+          <div class="v2-team-bar"><div class="v2-team-bar-fill" style="width:0%;background:${MCOLOR[m]}"></div></div>
+        </div>
+        <div class="v2-team-count">pausado</div>
+      </div>`;
+    }
     const ativs=[...((o.ativs)||[]),...getKanbanAtivsFor(m)].filter(a=>a.atividade);
     const total=ativs.length;
     const conc=ativs.filter(a=>a.status==='Concluído').length;
@@ -1569,6 +1847,9 @@ function renderV2Team(){
     const nomes=precisamApoio.map(p=>p.nome).join(', ');
     html+=`<div class="v2-team-foot warn v2-team-foot-apoio">🆘 <span><strong>${precisamApoio.length===1?'1 pessoa precisa de apoio':`${precisamApoio.length} pessoas precisam de apoio`}</strong><span class="v2-team-foot-sub">${nomes}</span></span></div>`;
   }
+  if(ferias.length>0){
+    html+=`<div class="v2-team-foot v2-team-foot-ferias">🌴 <span><strong>${ferias.length===1?'1 pessoa de férias':`${ferias.length} pessoas de férias`}</strong><span class="v2-team-foot-sub">${ferias.join(', ')} — atividades pausadas, não contam nos indicadores</span></span></div>`;
+  }
   if(sobrecarregados.length===0){
     html+=`<div class="v2-team-foot">✅ <span><strong>Capacidade saudável</strong><span class="v2-team-foot-sub">Ninguém do time está sobrecarregado</span></span></div>`;
   }else{
@@ -1590,6 +1871,7 @@ function renderV2Focus(){
   // Coleta tudo em um formato uniforme
   const itens=[];
   MEMBROS.forEach(m=>{
+    if(estaDeFerias(m))return; // 🌴 ignora
     ((cacheMem[m]||{}).ativs||[]).forEach(a=>{
       if(a.atividade&&a.status!=='Concluído')itens.push({
         titulo:a.atividade,prioridade:a.prioridade||'Média',status:a.status,
@@ -1598,6 +1880,7 @@ function renderV2Focus(){
     });
   });
   (cacheKanban||[]).forEach(c=>{
+    if(c.responsavel&&estaDeFerias(c.responsavel))return; // 🌴 pula se dono de férias
     if(c.coluna!=='feito'&&c.titulo)itens.push({
       titulo:c.titulo,prioridade:c.complexidade||'Média',status:kColToStatus(c.coluna),
       prazo:c.prazo||'',hora:c.hora||'',respM:c.responsavel||'',tipo:'kanban'
@@ -1676,9 +1959,13 @@ function buildMemPage(m){
   <div class="mhero">
     <div class="mhero-left">
       <div class="mhero-av" style="background:${color}">${ini}</div>
-      <div><h2>${label}</h2><div class="msub" id="${m}_dlbl">—</div></div>
+      <div><h2>${label}<span class="ferias-badge-inline" id="${m}_feriasBadgeMhero" style="display:none">🌴 De férias</span></h2><div class="msub" id="${m}_dlbl">—</div></div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <label class="ferias-toggle" title="Pessoa em férias: atividades ficam pausadas e não contam nos indicadores">
+        <input type="checkbox" id="${m}_feriasCk" onchange="toggleFerias('${m}')">
+        <span>🌴 De férias</span>
+      </label>
       <span class="cap-pill" id="${m}_capBadge"></span>
       <div class="pleg">
         <span style="font-size:11px;font-weight:600;color:var(--t3);margin-right:3px">Prioridades:</span>
@@ -1757,6 +2044,21 @@ function buildMemPage(m){
 </div>`;
 }
 
+function excluirAtividade(btn,m){
+  if(isLocked){toast('🔒 Dia bloqueado — não dá pra excluir');return;}
+  const tr=btn.closest('tr');
+  if(!tr)return;
+  const nome=tr.querySelector('.ativ-nome')?.value||'';
+  const confirmar=nome
+    ? `Excluir a atividade "${nome}"?\n\nIsso não dá pra desfazer. Se já não vai fazer, use essa opção; se concluiu, prefira marcar como "Concluído" pra manter o histórico.`
+    : 'Excluir esta linha em branco?';
+  if(!confirm(confirmar))return;
+  // Guarda o membro pro save, remove a linha e dispara save
+  tr.remove();
+  saveMem(m);
+  if(nome)toast(`🗑️ Atividade excluída: "${nome}"`);
+}
+
 function addAtivBtn(m){
   if(isLocked)return;
   addAtiv(m);
@@ -1776,6 +2078,7 @@ function addAtiv(m,d){
         <input type="text" class="ativ-nome" placeholder="Descreva a atividade..." value="${esc(d.atividade||'')}" oninput="saveMem('${m}')">
         <button class="dep-btn" onclick="depAbrir(this)" title="Vincular a outra atividade (só faz depois que...)">🔗</button>
         <button class="dep-btn pa-linha-btn" onclick="paAbrirDeAtividade(this,'${m}')" title="Abrir plano de ação para esta atividade">📋</button>
+        <button class="dep-btn ativ-del-btn" onclick="excluirAtividade(this,'${m}')" title="Excluir esta atividade (não vai mais fazer, ou já passou)">🗑️</button>
       </div>
       <div class="dep-mostra"></div>
       <div class="pa-mostra"></div>
@@ -2440,6 +2743,8 @@ function estaAtrasado(prazo,hora,coluna){
 // nunca mostrar um status pra pessoa aqui e outro diferente lá.
 const PESO_COMPLEX={'Alta':3,'Média':2,'Baixa':1};
 function calcularCargaDe(mems,cards,m){
+  if((mems[m]||{}).ferias)return 0; // 🌴 pessoa de férias não tem carga
+  
   const manual=(mems[m]&&mems[m].ativs)||[];
   const kanban=(cards||[]).filter(c=>c.responsavel===m).map(c=>({
     atividade:c.titulo,prioridade:c.complexidade||'Média',status:kColToStatus(c.coluna)
@@ -2541,6 +2846,8 @@ function saveMem(m){
     const apoioCkEl=document.getElementById(m+'_apoioCk');
     o.apoioCk=apoioCkEl?apoioCkEl.checked:false;
     o.apoioTxt=document.getElementById(m+'_apoioTxt')?.value||'';
+    const feriasCkEl=document.getElementById(m+'_feriasCk');
+    o.ferias=feriasCkEl?feriasCkEl.checked:false;
     o.ativs=[];
     document.querySelectorAll('#tbody_'+m+' tr:not(.kanban-linked)').forEach(tr=>{
       const dependeDeAttr=tr.dataset.dependeDe||'';
@@ -2574,6 +2881,10 @@ function loadMem(m){
   if(apoioCkEl)apoioCkEl.checked=!!o.apoioCk;
   sv(m+'_apoioTxt',o.apoioTxt);
   toggleApoioTxt(m);
+  // Flag de férias
+  const feriasCkEl=document.getElementById(m+'_feriasCk');
+  if(feriasCkEl)feriasCkEl.checked=!!o.ferias;
+  aplicarFerias(m);
   // Se algum dos campos opcionais (meta/imp/mel) tem texto salvo, marca o checkbox e mostra
   ['meta','imp','mel'].forEach(campo=>{
     const ck=document.getElementById(m+'_'+campo+'Ck');
@@ -3699,6 +4010,40 @@ function bGraficoBacklog(backlogPorDia,dataIni,dataFim){
     <div class="dep-modal-btns">
       <button class="dep-btn-primary" onclick="paSalvarModal()">Salvar plano</button>
       <button class="dep-btn-ghost" onclick="paFecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nova/Editar tarefa de Liderança -->
+<div class="dep-modal-backdrop" id="lidModal" onclick="if(event.target===this)lidFecharModal()">
+  <div class="dep-modal">
+    <div class="dep-modal-head">
+      <span id="lidModalTitulo">👔 Nova tarefa</span>
+      <button class="dep-modal-x" onclick="lidFecharModal()" aria-label="Fechar">×</button>
+    </div>
+    <div class="dep-modal-sub">Tarefas aqui só podem ser feitas pelo superior — o time atribui e acompanha.</div>
+    <div class="dep-modal-lista pa-form">
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">O que precisa ser feito? *</span>
+        <input type="text" id="lid_titulo" placeholder="Ex: Aprovar faturamento do mês">
+      </label>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">Pra qual superior? *</span>
+        <input type="text" id="lid_superior" list="lid_superioresLista" placeholder="Nome do superior">
+        <datalist id="lid_superioresLista"></datalist>
+      </label>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">Descrição / contexto</span>
+        <textarea id="lid_descricao" rows="3" placeholder="Detalhes que ajudem o superior a entender a tarefa"></textarea>
+      </label>
+      <label class="pa-field pa-field-full">
+        <span class="pa-lbl">Prazo</span>
+        <input type="date" id="lid_prazo">
+      </label>
+    </div>
+    <div class="dep-modal-btns">
+      <button class="dep-btn-primary" onclick="lidSalvarModal()">Salvar</button>
+      <button class="dep-btn-ghost" onclick="lidFecharModal()">Cancelar</button>
     </div>
   </div>
 </div>
